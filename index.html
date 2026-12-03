@@ -325,9 +325,10 @@
                 <dd><a href="tel:+32472217305">+32 472 21 73 05</a></dd>
               </div>
               <div>
-                <dt>Email</dt>
-                <!-- TODO : remplacer par l'adresse Google Workspace (ex. contact@cyrmax.brussels) -->
-                <dd><span class="todo">adresse email à venir</span></dd>
+                <!-- TODO : quand l'email Google Workspace existera, remplacer ce bloc par :
+                     <dt>Email</dt><dd><a href="mailto:contact@…">contact@…</a></dd> -->
+                <dt>Instagram</dt>
+                <dd><a href="https://www.instagram.com/cyrmaxproperties/" target="_blank" rel="noopener">@cyrmaxproperties</a></dd>
               </div>
               <div>
                 <dt>Horaires</dt>
@@ -348,9 +349,21 @@
           <!--
             Formulaire : GitHub Pages ne peut pas envoyer d'email (site statique, pas de serveur).
             On passe par Formspree (gratuit jusqu'à 50 messages / mois).
-            TODO : créer un formulaire sur formspree.io et remplacer VOTRE_ID ci-dessous.
+            TODO : créer un formulaire sur formspree.io et remplacer VOTRE_ID ci-dessous,
+            puis retirer les balises <template> autour du formulaire et supprimer le bloc
+            « contact-card » juste en dessous.
           -->
-          <form class="contact-form" id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="POST" novalidate>
+          <div class="contact-form contact-card">
+            <p class="contact-card-title">Un projet&nbsp;? <em>Parlons-en.</em></p>
+            <p>Vente, location ou gestion&nbsp;: appelez-nous pour en discuter ou pour convenir d'un rendez-vous à l'agence.</p>
+            <div class="contact-card-actions">
+              <a class="btn btn-primary" href="tel:+32472217305">Appeler le +32 472 21 73 05</a>
+              <a class="btn btn-ghost" href="https://www.instagram.com/cyrmaxproperties/" target="_blank" rel="noopener">Écrire sur Instagram <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <template id="formulaire-contact">
+          <formclass="contact-form" id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="POST" novalidate>
             <div class="field-row">
               <div class="field">
                 <label for="f-name">Nom</label>
@@ -388,6 +401,7 @@
             <button class="btn btn-primary" type="submit">Envoyer le message</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
+          </template>
         </div>
       </div>
     </section>
@@ -413,7 +427,7 @@
       <div class="footer-legal">
         <p>
           Cyrmax Properties SRL · Rue du Damier 15, 1000 Bruxelles<br>
-          Agent immobilier agréé IPI (Belgique) n° 508240 · <span class="todo">N° BCE à compléter</span><br>
+          Agent immobilier agréé IPI (Belgique) n° 508240<!-- TODO : ajouter « · BCE 0xxx.xxx.xxx » --><br>
           Soumis au code de déontologie de l'<a href="https://www.ipi.be" target="_blank" rel="noopener">IPI</a>
         </p>
         <p class="copyright">© <span id="year">2026</span> Cyrmax Properties</p>

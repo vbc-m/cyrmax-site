@@ -77,7 +77,8 @@ function showStatus(message, type) {
   statusEl.className = `form-status is-${type}`;
 }
 
-form.addEventListener("submit", async (e) => {
+// form vaut null tant que le formulaire est rangé dans <template> : ?. évite l'erreur
+form?.addEventListener("submit", async (e) => {
   e.preventDefault(); // on envoie nous-mêmes, sans recharger la page
 
   // Validation : checkValidity() utilise les attributs required / type="email" du HTML

@@ -393,7 +393,15 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   border: 2px solid var(--ink); border-radius: var(--radius);
   box-shadow: 10px 10px 0 var(--ink);
 }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-card { align-self: start; }
+.contact-card-title {
+  font-weight: 800; font-stretch: 115%; text-transform: uppercase;
+  font-size: clamp(28px, 3vw, 40px); line-height: 1.05; letter-spacing: -.02em;
+}
+.contact-card-title em { text-transform: none; color: var(--brick); font-size: 1.1em; }
+.contact-card > p:not(.contact-card-title) { color: var(--ink-soft); }
+.contact-card-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.field-row {display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
 .field label { font-size: 14px; font-weight: 600; }
 .optional { font-weight: 400; color: var(--grey); }
