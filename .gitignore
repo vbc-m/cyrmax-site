@@ -1,0 +1,4 @@
+# Fichiers locaux, pas utiles en ligne
+.claude/
+.DS_Store
+Thumbs.db
