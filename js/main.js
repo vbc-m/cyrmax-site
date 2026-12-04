@@ -193,7 +193,8 @@ function carteBien(bien) {
     li.append(el("strong", null, String(valeur)), el("span", null, unite));
     infos.append(li);
   };
-  ajoute(bien.chambres, bien.chambres > 1 ? "chambres" : "chambre");
+  // 0 chambre (studio) : on n'affiche rien plutôt que « 0 chambre »
+  if (bien.chambres > 0) ajoute(bien.chambres, bien.chambres > 1 ? "chambres" : "chambre");
   ajoute(bien.surface, "m²");
   if (bien.peb) { const li = el("li"); li.append(el("span", null, "PEB"), el("strong", null, bien.peb)); infos.append(li); }
   if (infos.children.length) body.append(infos);
