@@ -451,29 +451,80 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .info-list dd a:hover { color: var(--brick); border-color: var(--brick); }
 
 .contact-form {
-  background: var(--paper); padding: clamp(24px, 4vw, 48px);
+  position: relative;
+  background: var(--paper); padding: clamp(28px, 4vw, 52px);
   border: 2px solid var(--ink); border-radius: var(--radius);
   box-shadow: 10px 10px 0 var(--ink);
 }
+/* Filet brique en haut de la fiche, rappel du logo */
+.contact-form::before {
+  content: ""; position: absolute; top: -2px; left: -2px; right: -2px; height: 8px;
+  background: var(--brick); border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.form-head { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.form-kicker {
+  margin: 0 0 10px; color: var(--brick);
+  font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+.form-title {
+  font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; font-stretch: 112%;
+  text-transform: uppercase; letter-spacing: -.01em; margin-bottom: 12px;
+}
+.form-title em { text-transform: none; color: var(--brick); font-size: 1.1em; }
+.form-intro { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
 .field-row {display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-.field label { font-size: 14px; font-weight: 600; }
+.field label, .chips legend { font-size: 14px; font-weight: 600; }
 .optional { font-weight: 400; color: var(--grey); }
-.field input, .field select, .field textarea {
+.field input, .field textarea {
   font: inherit; color: inherit;
   background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
   padding: 13px 14px; width: 100%;
-  transition: border-color .2s;
+  transition: border-color .2s, box-shadow .2s;
 }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); outline: none; }
-.field textarea { resize: vertical; }
-.field .is-invalid { border-color: var(--brick); }
+.field input::placeholder, .field textarea::placeholder { color: #A39E96; }
+.field input:hover, .field textarea:hover { border-color: rgba(28, 27, 25, .35); }
+/* Focus : bordure encre + halo brique, visible sans être agressif */
+.field input:focus, .field textarea:focus {
+  border-color: var(--ink); outline: none;
+  box-shadow: 0 0 0 4px rgba(200, 68, 31, .15);
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field .is-invalid { border-color: var(--brick); background: #FFF6F3; }
 
-.field-check { flex-direction: row; align-items: flex-start; gap: 12px; }
+/* Pastilles du choix de projet : le vrai bouton radio est caché visuellement,
+   mais reste utilisable au clavier et par les lecteurs d'écran */
+.chips { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+.chips legend { padding: 0; margin-bottom: 10px; }
+.chips-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.chip span {
+  display: inline-block; padding: 9px 16px;
+  border: 1.5px solid var(--ink); border-radius: 999px;
+  font-size: 14px; font-weight: 600; background: #fff;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chip:hover span { background: var(--stone); }
+.chip input:checked + span { background: var(--ink); color: var(--paper); }
+.chip input:focus-visible + span { outline: 3px solid var(--brick); outline-offset: 2px; }
+
+.field-check {
+  flex-direction: row; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; background: var(--stone); border-radius: var(--radius);
+}
 .field-check input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--brick); }
 .field-check label { font-weight: 400; font-size: 14px; color: var(--ink-soft); }
+.field-check a { color: var(--brick); }
 
-.form-status { margin: 16px 0 0; font-weight: 600; min-height: 1.6em; }
+.btn-submit { width: 100%; min-height: 58px; margin-top: 4px; font-size: 15px; }
+.btn-submit span { transition: transform .2s; }
+.btn-submit:hover span { transform: translateX(4px); }
+.btn-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+
+.form-status { margin: 16px 0 0; text-align: center; font-weight: 600; min-height: 1.6em; }
 .form-status.is-error { color: var(--brick); }
 .form-status.is-success { color: #2E6B3A; }
 

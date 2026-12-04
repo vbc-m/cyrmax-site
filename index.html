@@ -368,33 +368,41 @@
             qui les transfère par email. Destinataire : réglé dans Formspree (onglet Settings).
           -->
           <form class="contact-form" id="contact-form" action="https://formspree.io/f/mjyrbjoy" method="POST" novalidate>
+            <div class="form-head">
+              <p class="form-kicker">Écrivez-nous</p>
+              <h3 class="form-title">Parlons de <em>votre projet.</em></h3>
+              <p class="form-intro">Un message suffit. Nous revenons vers vous rapidement, sans engagement.</p>
+            </div>
+
+            <!-- Choix du projet : boutons radio stylés en « pastilles » (un seul choix possible) -->
+            <fieldset class="field chips">
+              <legend>Votre projet</legend>
+              <div class="chips-list">
+                <label class="chip"><input type="radio" name="projet" value="Je souhaite vendre" checked><span>Vendre</span></label>
+                <label class="chip"><input type="radio" name="projet" value="Je souhaite mettre en location"><span>Mettre en location</span></label>
+                <label class="chip"><input type="radio" name="projet" value="Je souhaite confier la gestion de mon bien"><span>Confier la gestion</span></label>
+                <label class="chip"><input type="radio" name="projet" value="Je cherche un bien"><span>Je cherche un bien</span></label>
+                <label class="chip"><input type="radio" name="projet" value="Autre demande"><span>Autre</span></label>
+              </div>
+            </fieldset>
+
             <div class="field-row">
               <div class="field">
                 <label for="f-name">Nom</label>
-                <input id="f-name" name="nom" type="text" autocomplete="name" required>
+                <input id="f-name" name="nom" type="text" autocomplete="name" placeholder="Prénom et nom" required>
               </div>
               <div class="field">
                 <label for="f-phone">Téléphone <span class="optional">(facultatif)</span></label>
-                <input id="f-phone" name="telephone" type="tel" autocomplete="tel">
+                <input id="f-phone" name="telephone" type="tel" autocomplete="tel" placeholder="+32 4xx xx xx xx">
               </div>
             </div>
             <div class="field">
               <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required>
-            </div>
-            <div class="field">
-              <label for="f-subject">Votre projet</label>
-              <select id="f-subject" name="projet">
-                <option>Je souhaite vendre</option>
-                <option>Je souhaite mettre en location</option>
-                <option>Je souhaite confier la gestion de mon bien</option>
-                <option>Je cherche un bien</option>
-                <option>Autre demande</option>
-              </select>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.be" required>
             </div>
             <div class="field">
               <label for="f-message">Message</label>
-              <textarea id="f-message" name="message" rows="5" required></textarea>
+              <textarea id="f-message" name="message" rows="5" placeholder="Type de bien, commune, vos disponibilités…" required></textarea>
             </div>
             <div class="field field-check">
               <input id="f-consent" name="consentement" type="checkbox" required>
@@ -403,7 +411,7 @@
             <!-- Piège à robots : champ invisible, ignoré par les humains -->
             <input type="hidden" name="_subject" value="Nouveau message depuis cyrmax.brussels">
             <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
-            <button class="btn btn-primary" type="submit">Envoyer le message</button>
+            <button class="btn btn-primary btn-submit" type="submit">Envoyer le message <span aria-hidden="true">→</span></button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
