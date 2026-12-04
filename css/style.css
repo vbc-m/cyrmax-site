@@ -273,6 +273,84 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .section-dark .section-label::after { opacity: .3; }
 .section-stone { background: var(--stone); }
 
+/* Nos biens : fiches courtes, détail sur Immoweb */
+.biens {
+  display: grid; gap: clamp(20px, 2.5vw, 32px);
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.bien {
+  display: flex; flex-direction: column;
+  background: #fff; border: 2px solid var(--ink);
+  border-radius: var(--radius); overflow: hidden;
+}
+.bien-media { position: relative; aspect-ratio: 4 / 3; background: var(--stone); }
+/* Défilement des photos : scroll-snap aligne chaque photo, au doigt ou avec les flèches */
+.bien-photos {
+  display: flex; height: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.bien-photos::-webkit-scrollbar { display: none; }
+.bien-photos img {
+  flex: 0 0 100%; width: 100%; height: 100%;
+  object-fit: cover; scroll-snap-align: start;
+}
+.bien-statut {
+  position: absolute; top: 14px; left: 14px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--brick); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.bien-statut.is-option { background: var(--ink); }
+.bien-statut.is-done { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.bien-statut.is-preview { left: auto; right: 14px; background: #FFD95A; color: var(--ink); }
+.bien-nav {
+  position: absolute; top: 50%; translate: 0 -50%;
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: rgba(244, 239, 231, .9); color: var(--ink);
+  font-size: 18px; font-weight: 700; cursor: pointer;
+  display: grid; place-items: center;
+}
+.bien-nav:hover { background: var(--paper); }
+.bien-nav[disabled] { opacity: 0; pointer-events: none; }
+.bien-prev { left: 10px; }
+.bien-next { right: 10px; }
+.bien-count {
+  position: absolute; bottom: 12px; right: 12px;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(28, 27, 25, .7); color: #fff; font-size: 12px; font-weight: 600;
+}
+.bien-body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 24px; }
+.bien-lieu {
+  margin: 0 0 8px; color: var(--ink-soft);
+  font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+.bien h3 {
+  font-size: 22px; font-weight: 800; font-stretch: 108%;
+  line-height: 1.15; margin-bottom: 14px;
+}
+.bien-prix { font-size: 24px; font-weight: 800; color: var(--brick); margin: 0 0 16px; }
+.bien-prix small { font-size: 15px; font-weight: 600; color: var(--ink-soft); }
+.bien-infos {
+  list-style: none; margin: 0 0 20px; padding: 14px 0 0;
+  display: flex; flex-wrap: wrap; gap: 8px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px; font-weight: 600;
+}
+.bien-infos li { display: flex; gap: 6px; }
+.bien-infos span { color: var(--ink-soft); font-weight: 500; }
+.bien .link-arrow { margin-top: auto; align-self: flex-start; }
+/* Biens vendus / loués : gardés comme vitrine, en retrait */
+.bien.is-done .bien-photos img { filter: grayscale(.7); opacity: .85; }
+.bien.is-done .bien-prix { color: var(--ink-soft); }
+
+.biens-vide {
+  grid-column: 1 / -1; margin: 0;
+  padding: 32px; border: 2px dashed var(--line); border-radius: var(--radius);
+  font-size: 18px; color: var(--ink-soft); text-align: center;
+}
+.biens-more { margin: clamp(32px, 4vw, 48px) 0 0; text-align: center; }
+
 /* Services : grille éditoriale numérotée */
 .services {
   list-style: none; margin: 0; padding: 0;
@@ -485,6 +563,8 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 
 @media (max-width: 560px) {
+  .biens { grid-template-columns: 1fr; }
+  .bien-nav { display: none; } /* au doigt, on fait glisser les photos */
   .info-list, .field-row, .values { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1 1 auto; }
   .contact-form { box-shadow: 6px 6px 0 var(--ink); }

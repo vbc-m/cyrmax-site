@@ -89,12 +89,13 @@
 
       <nav class="site-nav" id="menu" aria-label="Navigation principale">
         <ul>
+          <li><a href="#biens">Nos biens</a></li>
           <li><a href="#services">Services</a></li>
           <li><a href="#agence">L'agence</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <a class="btn btn-primary btn-sm" href="https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301" target="_blank" rel="noopener">
-          Voir nos biens <span aria-hidden="true">↗</span>
+          Immoweb <span aria-hidden="true">↗</span>
         </a>
       </nav>
     </div>
@@ -120,12 +121,12 @@
             contemporaine et profondément bruxelloise.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301" target="_blank" rel="noopener">
-              Voir nos biens <span aria-hidden="true">↗</span>
+            <a class="btn btn-primary" href="#biens">
+              Voir nos biens <span aria-hidden="true">↓</span>
             </a>
             <a class="btn btn-ghost" href="#contact">Contact</a>
           </div>
-          <p class="hero-note">Nos biens sont publiés sur Immoweb.</p>
+          <p class="hero-note">Toutes nos annonces sont aussi sur <a href="https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301" target="_blank" rel="noopener">Immoweb</a>.</p>
         </div>
 
         <!-- Illustration : façade de maison de maître bruxelloise, au trait comme le logo -->
@@ -185,11 +186,35 @@
       </div>
     </div>
 
+    <!-- ============ NOS BIENS ============
+         Les fiches sont lues dans data/biens.json (modifiable depuis /admin)
+         et affichées par js/main.js. Ajouter ?apercu=1 à l'adresse
+         pour voir aussi les biens non publiés. -->
+    <section class="section" id="biens">
+      <div class="container">
+        <header class="section-head biens-head">
+          <p class="section-label"><span>01</span> Nos biens</p>
+          <h2 class="section-title">À vendre.<br><em>À louer.</em></h2>
+        </header>
+
+        <div class="biens" id="biens-liste">
+          <!-- Contenu de repli : remplacé par les fiches quand le JavaScript les a chargées -->
+          <p class="biens-vide">Nos biens du moment sont publiés sur Immoweb.</p>
+        </div>
+
+        <p class="biens-more">
+          <a class="btn btn-ghost" href="https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301" target="_blank" rel="noopener">
+            Toutes nos annonces sur Immoweb <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
     <!-- ============ SERVICES ============ -->
     <section class="section" id="services">
       <div class="container">
         <header class="section-head">
-          <p class="section-label"><span>01</span> Services</p>
+          <p class="section-label"><span>02</span> Services</p>
           <h2 class="section-title">Vendre. Louer.<br><em>Gérer</em> sereinement.</h2>
         </header>
 
@@ -237,7 +262,7 @@
       <div class="deco-fans" aria-hidden="true"></div>
       <div class="container agency-grid">
         <div>
-          <p class="section-label"><span>02</span> L'agence</p>
+          <p class="section-label"><span>03</span> L'agence</p>
           <h2 class="section-title">D'ici.<br><em>Et tournés vers demain.</em></h2>
         </div>
         <div class="agency-text">
@@ -277,7 +302,7 @@
     <section class="section" id="avis">
       <div class="container">
         <header class="section-head">
-          <p class="section-label"><span>03</span> Avis clients</p>
+          <p class="section-label"><span>04</span> Avis clients</p>
           <h2 class="section-title">Ils nous ont fait<br><em>confiance.</em></h2>
         </header>
 
@@ -311,7 +336,7 @@
     <section class="section section-stone" id="contact">
       <div class="container">
         <header class="section-head">
-          <p class="section-label"><span>03</span> Contact</p>
+          <p class="section-label"><span>04</span> Contact</p>
           <h2 class="section-title">Notre ville.<br><em>Vos perspectives.</em></h2>
         </header>
 

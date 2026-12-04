@@ -8,8 +8,11 @@ immobilière Cyrmax Properties, Rue du Damier 15, 1000 Bruxelles.
 ```
 index.html          page d'accueil (toutes les sections)
 css/style.css       styles — les couleurs et polices sont en haut, dans :root
-js/main.js          menu mobile, animations, carte au clic, formulaire
+js/main.js          menu mobile, animations, formulaire, affichage des biens
 vie-privee.html     mentions légales et politique de confidentialité
+data/biens.json     liste des biens (modifiée via /admin)
+assets/biens/       photos des biens
+admin/              interface d'administration (Sveltia CMS) : index.html + config.yml
 assets/favicon.svg  pictogramme du logo (icône d'onglet)
 assets/logo-cyrmax.webp  logo d'origine (référence)
 ```
@@ -74,6 +77,52 @@ fond hachuré orange (classe `.todo`).
 - [ ] Vérifier le mécanisme de transfert Formspree (TODO dans vie-privee.html)
 - [x] Image d'aperçu `assets/og-image.png` (source : `design/og-image.html`)
 - [ ] Photos réelles (agence, quartier) si souhaité
+
+## Ajouter ou modifier un bien (/admin)
+
+Les biens de la section « Nos biens » sont gérés depuis **https://cyrmax.brussels/admin/**.
+Chaque enregistrement crée un commit sur GitHub ; le site est à jour 1 à 2 minutes après.
+
+### Première connexion (une seule fois par navigateur)
+
+L'admin se connecte à GitHub avec un **jeton d'accès** (une sorte de mot de passe
+limité, créé sur GitHub). Le bouton « Se connecter avec GitHub » ne fonctionne pas sur
+GitHub Pages : utiliser **« Se connecter avec un jeton d'accès »**.
+
+- **Compte propriétaire du dépôt (vbc-m)** — jeton « fine-grained », le plus sûr :
+  GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
+  Generate new token. Repository access : *Only select repositories* → `cyrmax-site`.
+  Permissions : **Contents → Read and write**. Choisir une date d'expiration (ex. 1 an).
+- **Autre compte (ex. celui d'Osman)** : l'inviter d'abord comme collaborateur
+  (dépôt → Settings → Collaborators). Les jetons fine-grained ne marchent que sur les
+  dépôts dont on est propriétaire : il faut donc un jeton **classic** avec la case `repo`.
+
+Copier le jeton, le coller dans /admin. Il reste enregistré dans ce navigateur.
+Ne jamais l'envoyer par email ni le mettre dans le code. En cas de perte ou de doute :
+le supprimer sur GitHub et en créer un nouveau.
+
+### Au quotidien
+
+1. /admin → **Nos biens → Liste des biens** → « Ajouter bien ».
+2. Remplir : titre, statut, type, commune, prix (ou loyer mensuel ; vide = « Prix sur demande »),
+   chambres, surface, PEB, 1 à 5 photos (la première s'affiche en premier),
+   lien de l'annonce Immoweb.
+3. **Enregistrer**. Les photos sont automatiquement réduites (1600 px) et converties en WebP.
+4. Quand un bien est vendu ou loué : passer le statut à « Vendu » / « Loué ». Il reste
+   affiché en fin de liste, sans prix ni lien, comme vitrine.
+5. « Afficher sur le site » décoché = bien préparé mais caché. Pour le prévisualiser :
+   https://cyrmax.brussels/?apercu=1#biens
+
+Le bien d'exemple (photos `assets/biens/exemple-*.svg`) est caché : le supprimer depuis
+l'admin une fois le premier vrai bien ajouté. Sans bien publié, la section affiche un
+renvoi vers Immoweb.
+
+### Mettre à jour Sveltia CMS
+
+La version est épinglée dans `admin/index.html` (`@sveltia/cms@0.270.0`) pour qu'une mise
+à jour ne casse pas l'admin sans prévenir. Pour changer : modifier le numéro, tester /admin
+en local, committer. Après chaque modification faite via /admin, faire `git pull` avant de
+travailler sur le code en local.
 
 ## Image d'aperçu (partages WhatsApp, Facebook, LinkedIn…)
 

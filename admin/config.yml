@@ -1,0 +1,116 @@
+# Configuration de l'administration (Sveltia CMS) — https://sveltiacms.app/en/docs
+# Chaque enregistrement dans /admin crée un commit sur GitHub ;
+# GitHub Pages republie le site automatiquement (1 à 2 minutes).
+
+backend:
+  name: github
+  repo: vbc-m/cyrmax-site
+  branch: main
+  commit_messages:
+    update: "Biens : mise à jour depuis l'admin"
+    uploadMedia: "Biens : ajout de la photo {{path}}"
+    deleteMedia: "Biens : suppression de la photo {{path}}"
+
+site_url: https://cyrmax.brussels
+display_url: https://cyrmax.brussels
+
+# Où sont rangées les photos envoyées depuis l'admin
+media_folder: assets/biens        # dans le dépôt
+public_folder: /assets/biens      # adresse utilisée sur le site
+
+# Les photos sont réduites et converties en WebP dans le navigateur avant l'envoi :
+# le site reste rapide même avec des photos de téléphone de 5 Mo.
+media_libraries:
+  all:
+    max_file_size: 15000000
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1600
+        height: 1600
+
+collections:
+  - name: biens
+    label: Nos biens
+    icon: home
+    description: Les biens affichés dans la section « Nos biens » de la page d'accueil.
+    files:
+      - name: liste
+        label: Liste des biens
+        file: data/biens.json
+        fields:
+          - name: biens
+            label: Biens
+            label_singular: bien
+            widget: list
+            required: false
+            add_to_top: true          # un nouveau bien arrive en haut de la liste
+            summary: "{{fields.titre}} — {{fields.commune}} ({{fields.statut}})"
+            thumbnail: photos
+            fields:
+              - name: titre
+                label: Titre
+                hint: "Court et parlant. Ex. : Maison de maître avec jardin"
+                widget: string
+              - name: statut
+                label: Statut
+                widget: select
+                default: a-vendre
+                options:
+                  - { label: "À vendre", value: a-vendre }
+                  - { label: "À louer", value: a-louer }
+                  - { label: "Sous option", value: sous-option }
+                  - { label: "Vendu", value: vendu }
+                  - { label: "Loué", value: loue }
+              - name: type
+                label: Type de bien
+                widget: select
+                options: [Appartement, Maison, Studio, Immeuble de rapport, Commerce, Bureau, Terrain, Garage]
+              - name: commune
+                label: Commune
+                hint: "Ex. : Schaerbeek, Ixelles, Bruxelles-Ville…"
+                widget: string
+              - name: prix
+                label: Prix ou loyer (€)
+                hint: "Chiffres seulement. Pour une location, le loyer mensuel. Vide = « Prix sur demande »."
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+              - name: chambres
+                label: Chambres
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+              - name: surface
+                label: Surface (m²)
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+              - name: peb
+                label: PEB
+                widget: select
+                required: false
+                options: [A++, A+, A, B, C, D, E, F, G, "En cours"]
+              - name: photos
+                label: Photos (1 à 5)
+                hint: "La première photo est celle affichée en premier. Format paysage de préférence."
+                widget: image
+                multiple: true
+                min: 1
+                max: 5
+              - name: lien_immoweb
+                label: Lien de l'annonce Immoweb
+                hint: "Copier l'adresse de l'annonce depuis le navigateur. Vide = lien vers la page de l'agence."
+                widget: string
+                required: false
+                pattern: ['^$|^https://(www\.)?immoweb\.be/', "L'adresse doit commencer par https://www.immoweb.be/"]
+              - name: publie
+                label: Afficher sur le site
+                hint: "Décocher pour préparer un bien sans le montrer."
+                widget: boolean
+                default: true
