@@ -335,23 +335,10 @@
 
           <!--
             Formulaire : GitHub Pages ne peut pas envoyer d'email (site statique, pas de serveur).
-            On passe par Formspree (gratuit jusqu'à 50 messages / mois).
-            TODO : créer un formulaire sur formspree.io et remplacer VOTRE_ID ci-dessous,
-            puis retirer les balises <template> autour du formulaire et supprimer le bloc
-            « contact-card » juste en dessous.
+            Les messages passent par Formspree (gratuit jusqu'à 50 messages / mois),
+            qui les transfère par email. Destinataire : réglé dans Formspree (onglet Settings).
           -->
-          <div class="contact-form contact-card">
-            <p class="contact-card-title">Un projet&nbsp;? <em>Parlons-en.</em></p>
-            <p>Vente, location ou gestion&nbsp;: appelez-nous ou écrivez-nous pour en discuter et convenir d'un rendez-vous.</p>
-            <div class="contact-card-actions">
-              <a class="btn btn-primary" href="tel:+32472217305">Appeler le +32 472 21 73 05</a>
-              <a class="btn btn-ghost" href="mailto:osman.cyrmax@gmail.com">Envoyer un email</a>
-              <a class="btn btn-ghost" href="https://www.instagram.com/cyrmaxproperties/" target="_blank" rel="noopener">Écrire sur Instagram <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <template id="formulaire-contact">
-          <formclass="contact-form" id="contact-form" action="https://formspree.io/f/VOTRE_ID" method="POST" novalidate>
+          <form class="contact-form" id="contact-form" action="https://formspree.io/f/mjyrbjoy" method="POST" novalidate>
             <div class="field-row">
               <div class="field">
                 <label for="f-name">Nom</label>
@@ -382,14 +369,14 @@
             </div>
             <div class="field field-check">
               <input id="f-consent" name="consentement" type="checkbox" required>
-              <label for="f-consent">J'accepte que Cyrmax Properties utilise ces données pour répondre à ma demande.</label>
+              <label for="f-consent">J'accepte que Cyrmax Properties utilise ces données pour répondre à ma demande (voir notre <a href="vie-privee.html">politique de confidentialité</a>).</label>
             </div>
             <!-- Piège à robots : champ invisible, ignoré par les humains -->
+            <input type="hidden" name="_subject" value="Nouveau message depuis cyrmax.brussels">
             <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
             <button class="btn btn-primary" type="submit">Envoyer le message</button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
-          </template>
         </div>
       </div>
     </section>
@@ -419,7 +406,7 @@
           Agent immobilier agréé IPI (Belgique) n° 508240 · BCE 0831.583.671<br>
           Soumis au code de déontologie de l'<a href="https://www.ipi.be" target="_blank" rel="noopener">IPI</a>
         </p>
-        <p class="copyright">© <span id="year">2026</span> Cyrmax Properties</p>
+        <p class="copyright">© <span id="year">2026</span> Cyrmax Properties · <a href="vie-privee.html">Mentions légales &amp; vie privée</a></p>
       </div>
     </div>
   </footer>

@@ -76,7 +76,7 @@ form?.addEventListener("submit", async (e) => {
     return;
   }
 
-  if (form.action.includes("VOTRE_ID")) {
+  if (form.action.includes("VOTRE_ID")) { // garde-fou si l'identifiant Formspree manque
     showStatus("Le formulaire n'est pas encore connecté. Appelez-nous au +32 472 21 73 05.", "error");
     return;
   }

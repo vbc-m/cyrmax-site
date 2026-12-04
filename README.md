@@ -9,6 +9,7 @@ immobilière Cyrmax Properties, Rue du Damier 15, 1000 Bruxelles.
 index.html          page d'accueil (toutes les sections)
 css/style.css       styles — les couleurs et polices sont en haut, dans :root
 js/main.js          menu mobile, animations, carte au clic, formulaire
+vie-privee.html     mentions légales et politique de confidentialité
 assets/favicon.svg  pictogramme du logo (icône d'onglet)
 assets/logo-cyrmax.webp  logo d'origine (référence)
 ```
@@ -66,8 +67,9 @@ fond hachuré orange (classe `.todo`).
 - [x] Horaires : « Sur rendez-vous »
 - [x] Numéro d'entreprise (BCE) : 0831.583.671
 - [ ] Avis : section désactivée (balise <template> dans index.html), à réactiver avec de vrais avis Google
-- [ ] Formulaire : créer un compte sur formspree.io, remplacer `VOTRE_ID` dans `index.html`
+- [x] Formulaire branché sur Formspree (`mjyrbjoy`) — passer le destinataire sur osman.cyrmax@gmail.com dans Formspree
 - [ ] Faire valider la liste des services par l'agence
-- [ ] Page « Mentions légales & vie privée » (RGPD, assurance RC pro de l'agent IPI)
+- [x] Page « Mentions légales & vie privée » (`vie-privee.html`)
+- [ ] Y ajouter l'assurance RC pro / cautionnement IPI et le mécanisme de transfert Formspree (TODO dans le fichier)
 - [ ] `og:image` (image d'aperçu pour les partages)
 - [ ] Photos réelles (agence, quartier) si souhaité
