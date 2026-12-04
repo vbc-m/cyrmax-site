@@ -54,21 +54,7 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((el) => el.classList.add("is-visible"));
 }
 
-/* ---------- 4. Carte Google Maps chargée au clic ----------
-   Tant que le visiteur ne clique pas, aucune connexion à Google
-   n'est faite : pas de cookies tiers, pas besoin de bannière cookies. */
-const mapButton = document.querySelector("#map-load");
-
-mapButton?.addEventListener("click", () => {
-  const iframe = document.createElement("iframe");
-  iframe.src = "https://www.google.com/maps?q=Rue+du+Damier+15,+1000+Bruxelles&output=embed";
-  iframe.title = "Carte : Cyrmax Properties, Rue du Damier 15, 1000 Bruxelles";
-  iframe.loading = "lazy";
-  iframe.referrerPolicy = "no-referrer-when-downgrade";
-  document.querySelector("#map").replaceChildren(iframe);
-});
-
-/* ---------- 5. Formulaire de contact (via Formspree) ---------- */
+/* ---------- 4. Formulaire de contact (via Formspree) ---------- */
 const form = document.querySelector("#contact-form");
 const statusEl = document.querySelector("#form-status");
 
@@ -115,5 +101,5 @@ form?.addEventListener("submit", async (e) => {
   }
 });
 
-/* ---------- 6. Année automatique dans le pied de page ---------- */
+/* ---------- 5. Année automatique dans le pied de page ---------- */
 document.querySelector("#year").textContent = new Date().getFullYear();

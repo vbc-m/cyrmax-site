@@ -40,8 +40,19 @@ git push -u origin main
 
 3. Sur GitHub : **Settings → Pages → Source : Deploy from a branch → main / (root)**.
    Le site sera en ligne sur `https://<compte>.github.io/cyrmax-site/` après une minute.
-4. Plus tard, nom de domaine : **Settings → Pages → Custom domain**, puis créer chez le
-   registrar les enregistrements DNS indiqués par GitHub. Cocher « Enforce HTTPS ».
+4. Nom de domaine `cyrmax.brussels` : le fichier `CNAME` du dépôt l'indique à GitHub.
+   Chez le registrar (là où le domaine a été acheté), créer ces enregistrements DNS :
+
+   | Type  | Nom / hôte | Valeur              |
+   |-------|------------|---------------------|
+   | A     | @          | 185.199.108.153     |
+   | A     | @          | 185.199.109.153     |
+   | A     | @          | 185.199.110.153     |
+   | A     | @          | 185.199.111.153     |
+   | CNAME | www        | vbc-m.github.io     |
+
+   Puis **Settings → Pages → Custom domain** : vérifier que `cyrmax.brussels` est indiqué,
+   attendre le contrôle DNS (de quelques minutes à 24 h) et cocher « Enforce HTTPS ».
 
 Ensuite, chaque modification = `git add .` → `git commit -m "…"` → `git push`.
 
@@ -50,12 +61,13 @@ Ensuite, chaque modification = `git add .` → `git commit -m "…"` → `git pu
 Les éléments manquants sont repérés dans le code par `TODO` et à l'écran par un
 fond hachuré orange (classe `.todo`).
 
-- [ ] Email pro (Google Workspace) — section contact
+- [x] Email : osman.cyrmax@gmail.com
+- [ ] Adresse du siège dans le pied de page : à mettre à jour si le siège déménage
 - [x] Horaires : « Sur rendez-vous »
 - [ ] Numéro d'entreprise (BCE) — pied de page
 - [ ] Avis : section désactivée (balise <template> dans index.html), à réactiver avec de vrais avis Google
 - [ ] Formulaire : créer un compte sur formspree.io, remplacer `VOTRE_ID` dans `index.html`
 - [ ] Faire valider la liste des services par l'agence
 - [ ] Page « Mentions légales & vie privée » (RGPD, assurance RC pro de l'agent IPI)
-- [ ] `og:image` + `og:url` quand le domaine sera choisi
+- [ ] `og:image` (image d'aperçu pour les partages)
 - [ ] Photos réelles (agence, quartier) si souhaité
