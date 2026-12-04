@@ -1,6 +1,24 @@
 {
   "biens": [
     {
+      "titre": "Appartement 2 chambres avec vue dégagée",
+      "statut": "a-vendre",
+      "type": "Appartement",
+      "commune": "Schaerbeek",
+      "prix": 219000,
+      "chambres": 2,
+      "surface": 80,
+      "peb": "C",
+      "photos": [
+        "/assets/biens/living.webp",
+        "/assets/biens/room.webp",
+        "/assets/biens/day.webp",
+        "/assets/biens/night.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": false
+    },
+    {
       "titre": "Appartement lumineux avec terrasse",
       "statut": "a-vendre",
       "type": "Appartement",
@@ -13,7 +31,7 @@
         "/assets/biens/exemple-1.svg",
         "/assets/biens/exemple-2.svg"
       ],
-      "lien_immoweb": "https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301",
+      "lien_immoweb": "https://www.immoweb.be/fr/annonce/appartement/a-vendre/bruxelles/1000/22026515",
       "publie": false
     }
   ]
