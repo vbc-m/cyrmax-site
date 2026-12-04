@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Commerce à deux pas de la Rue Neuve",
+      "statut": "a-louer",
+      "type": "Commerce",
+      "commune": "Bruxelles-Villes",
+      "prix": 2110,
+      "chambres": null,
+      "surface": 65,
+      "peb": "En cours",
+      "photos": [
+        "/assets/biens/1.webp",
+        "/assets/biens/2.webp",
+        "/assets/biens/3.webp",
+        "/assets/biens/4.webp",
+        "/assets/biens/5.webp"
+      ],
+      "lien_immoweb": "https://www.immoweb.be/fr/annonce/horeca/a-louer/bruxelles/1000/22009097",
+      "publie": true
+    },
+    {
       "titre": "Un studio au 23ᵉ étage",
       "statut": "a-vendre",
       "type": "Studio",
@@ -23,7 +42,7 @@
       "titre": "Appartement panoramique",
       "statut": "a-vendre",
       "type": "Appartement",
-      "commune": "Bruxelles",
+      "commune": "Schaerbeek",
       "prix": 265000,
       "chambres": 2,
       "surface": 75,
