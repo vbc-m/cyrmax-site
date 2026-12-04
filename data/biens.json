@@ -16,7 +16,7 @@
         "/assets/biens/night.webp"
       ],
       "lien_immoweb": "https://www.immoweb.be/fr/annonce/appartement/a-vendre/bruxelles/1000/22026515",
-      "publie": false
+      "publie": true
     },
     {
       "titre": "Appartement lumineux avec terrasse",
