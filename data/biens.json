@@ -2,7 +2,7 @@
   "biens": [
     {
       "titre": "Un studio au 23ᵉ étage",
-      "statut": "sous-option",
+      "statut": "a-vendre",
       "type": "Studio",
       "commune": "Schaerbeek",
       "prix": 159000,
