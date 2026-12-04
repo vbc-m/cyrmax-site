@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<!-- Source de l'image d'aperçu (assets/og-image.png, 1200×630).
+     Pour la régénérer : voir le README, section « Image d'aperçu ». -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=block" rel="stylesheet">
+<style>
+  :root { --paper:#F4EFE7; --stone:#E8DFD1; --ink:#1C1B19; --grey:#767676; --brick:#C8441F; --logo-a:var(--grey); --logo-b:var(--brick); }
+  * { margin:0; box-sizing:border-box; }
+  html, body { width:1200px; height:630px; overflow:hidden; }
+  body { background:var(--paper); font-family:"Archivo",sans-serif; color:var(--ink); position:relative; }
+  .left { position:absolute; left:72px; top:64px; width:700px; }
+  .brand { display:flex; align-items:center; gap:16px; }
+  .brand svg { width:64px; height:62px; }
+  .name { font-weight:800; font-size:34px; color:var(--brick); line-height:1; }
+  .sub { font-size:14px; font-weight:600; letter-spacing:.32em; color:var(--grey); margin-top:6px; text-transform:uppercase; }
+  h1 { margin-top:70px; font-weight:850; font-stretch:118%; font-size:92px; line-height:.95; letter-spacing:-.035em; text-transform:uppercase; }
+  h1 em { display:block; font-family:"Instrument Serif",serif; font-style:italic; font-weight:400; text-transform:none; letter-spacing:-.01em; color:var(--brick); font-size:84px; margin-top:6px; }
+  .tagline { margin-top:30px; font-size:24px; color:#4A4741; }
+  .arch { position:absolute; right:72px; top:56px; width:330px; height:520px; background:var(--stone); border-radius:999px 999px 4px 4px; overflow:hidden; padding:168px 34px 0; }
+  .arch::before { content:""; position:absolute; inset:12px 12px 0; border:1.5px solid var(--ink); border-bottom:0; border-radius:999px 999px 0 0; opacity:.25; }
+  .facade { width:100%; height:auto; position:relative; }
+  .facade .ink { stroke:var(--ink); } .facade .brick { stroke:var(--brick); }
+  .facade .sign { fill:var(--brick); } .facade .sign-text { fill:#fff; font:800 7px "Archivo",sans-serif; }
+  .bar { position:absolute; left:0; right:0; bottom:0; height:54px; background:var(--brick); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 72px; border-top:3px solid var(--ink); font-weight:800; font-stretch:115%; letter-spacing:.14em; text-transform:uppercase; font-size:19px; }
+  .bar span:last-child { letter-spacing:.04em; text-transform:none; font-stretch:100%; font-size:22px; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo-icon" viewBox="0 0 640 620">
+      <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+        <g style="stroke: var(--logo-a)">
+          <path d="M18 599H321M57 599V17H315"/>
+          <rect x="116" y="74" width="49" height="54" rx="4"/><rect x="213" y="74" width="49" height="54" rx="4"/>
+          <rect x="116" y="178" width="49" height="54" rx="4"/><rect x="213" y="178" width="49" height="54" rx="4"/>
+          <rect x="116" y="281" width="49" height="54" rx="4"/><rect x="213" y="281" width="49" height="54" rx="4"/>
+          <rect x="116" y="385" width="49" height="54" rx="4"/><rect x="213" y="385" width="49" height="54" rx="4"/>
+          <rect x="116" y="488" width="49" height="54" rx="4"/><rect x="213" y="488" width="49" height="54" rx="4"/>
+        </g>
+        <g style="stroke: var(--logo-b)">
+          <path d="M321 17V599M321 195H586V599M321 599H626"/>
+          <rect x="380" y="267" width="49" height="54" rx="4"/><rect x="477" y="267" width="49" height="54" rx="4"/>
+          <rect x="380" y="371" width="49" height="54" rx="4"/><rect x="477" y="371" width="49" height="54" rx="4"/>
+          <rect x="380" y="474" width="49" height="54" rx="4"/><rect x="477" y="474" width="49" height="54" rx="4"/>
+        </g>
+      </g>
+    </symbol>
+  </svg>
+  <div class="left">
+    <div class="brand">
+      <svg aria-hidden="true"><use href="#logo-icon"/></svg>
+      <div><div class="name">Cyrmax</div><div class="sub">Properties</div></div>
+    </div>
+    <h1>Bruxelles,<em>au-delà des façades.</em></h1>
+    <p class="tagline">Le caractère des lieux. Le potentiel de demain.</p>
+  </div>
+  <div class="arch">
+            <svg class="facade" viewBox="0 0 420 560" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g class="ink" stroke-width="6">
+                <!-- toit à gradins Art déco + corniche -->
+                <path d="M40 70V44H120V28H300V44H380V70"/>
+                <path d="M28 70H392M34 84H386"/>
+                <!-- murs et sol -->
+                <path d="M40 84V540M380 84V540M0 540H420"/>
+                <!-- étage mansardé -->
+                <rect x="80" y="104" width="60" height="56" rx="4"/>
+                <rect x="280" y="104" width="60" height="56" rx="4"/>
+                <path d="M40 178H380"/>
+                <!-- 2e étage : fenêtres cintrées -->
+                <path d="M80 292V222A30 30 0 0 1 140 222V292Z M80 230H140 M110 230V292"/>
+                <path d="M280 292V222A30 30 0 0 1 340 222V292Z M280 230H340 M310 230V292"/>
+                <path d="M40 308H380"/>
+                <!-- 1er étage -->
+                <path d="M80 412V352A30 30 0 0 1 140 352V412Z M80 360H140 M110 360V412"/>
+                <path d="M280 412V352A30 30 0 0 1 340 352V412Z"/>
+                <!-- rez-de-chaussée -->
+                <rect x="78" y="456" width="64" height="60" rx="4"/>
+                <rect x="278" y="456" width="64" height="60" rx="4"/>
+                <path d="M78 486H142M278 486H342"/>
+              </g>
+              <g class="brick" stroke-width="6">
+                <!-- oculus central -->
+                <circle cx="210" cy="132" r="28"/>
+                <path d="M210 104V160M182 132H238"/>
+                <!-- travée centrale -->
+                <path d="M180 292V222A30 30 0 0 1 240 222V292Z M180 230H240 M210 230V292"/>
+                <path d="M166 292H254M172 292V304M190 292V304M210 292V304M230 292V304M248 292V304"/>
+                <path d="M180 412V352A30 30 0 0 1 240 352V412Z M180 360H240 M210 360V412"/>
+                <!-- bandeau + porte avec imposte en éventail -->
+                <path d="M40 430H380"/>
+                <path d="M182 540V472A28 28 0 0 1 238 472V540"/>
+                <path d="M182 472H238M210 472L186 458M210 472L196 448M210 472V444M210 472L224 448M210 472L234 458"/>
+              </g>
+              <!-- panneau « à vendre » dans la fenêtre -->
+              <rect class="sign" x="288" y="372" width="44" height="30" rx="2"/>
+              <text class="sign-text" x="310" y="391" text-anchor="middle">À VENDRE</text>
+            </svg>
+  </div>
+  <div class="bar"><span>Vente ✦ Location ✦ Gestion</span><span>cyrmax.brussels</span></div>
+</body>
+</html>

@@ -72,5 +72,14 @@ fond hachuré orange (classe `.todo`).
 - [x] Page « Mentions légales & vie privée » (`vie-privee.html`)
 - [x] Assurance RC pro : AXA, police n° 730.390.160
 - [ ] Vérifier le mécanisme de transfert Formspree (TODO dans vie-privee.html)
-- [ ] `og:image` (image d'aperçu pour les partages)
+- [x] Image d'aperçu `assets/og-image.png` (source : `design/og-image.html`)
 - [ ] Photos réelles (agence, quartier) si souhaité
+
+## Image d'aperçu (partages WhatsApp, Facebook, LinkedIn…)
+
+`assets/og-image.png` (1200 × 630 px) est générée à partir de `design/og-image.html`.
+Après une modification de ce fichier, la régénérer depuis le dossier du site :
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=8000 --window-size=1200,630 "--screenshot=$PWD\assets\og-image.png" "$PWD\design\og-image.html"
+```
