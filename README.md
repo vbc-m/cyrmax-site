@@ -70,6 +70,7 @@ fond hachuré orange (classe `.todo`).
 - [x] Formulaire branché sur Formspree (`mjyrbjoy`) — passer le destinataire sur osman.cyrmax@gmail.com dans Formspree
 - [ ] Faire valider la liste des services par l'agence
 - [x] Page « Mentions légales & vie privée » (`vie-privee.html`)
-- [ ] Y ajouter l'assurance RC pro / cautionnement IPI et le mécanisme de transfert Formspree (TODO dans le fichier)
+- [x] Assurance RC pro : AXA, police n° 730.390.160
+- [ ] Vérifier le mécanisme de transfert Formspree (TODO dans vie-privee.html)
 - [ ] `og:image` (image d'aperçu pour les partages)
 - [ ] Photos réelles (agence, quartier) si souhaité
