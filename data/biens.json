@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Un studio au 23ᵉ étage",
+      "statut": "a-vendre",
+      "type": "Studio",
+      "commune": "Schaerbeek",
+      "prix": 159000,
+      "chambres": "0",
+      "surface": 38,
+      "peb": "D",
+      "photos": [
+        "/assets/biens/abae804f06d7b5ff44650c533bf6de8b.webp",
+        "/assets/biens/salon0.webp",
+        "/assets/biens/salon1.webp",
+        "/assets/biens/douc.webp",
+        "/assets/biens/balc.webp"
+      ],
+      "lien_immoweb": "https://www.immoweb.be/fr/annonce/penthouse/a-vendre/bruxelles/1000/21605192",
+      "publie": true
+    },
+    {
       "titre": "Appartement panoramique",
       "statut": "a-vendre",
       "type": "Appartement",
