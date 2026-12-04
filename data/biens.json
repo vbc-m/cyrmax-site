@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Appartement panoramique",
+      "statut": "a-vendre",
+      "type": "Appartement",
+      "commune": "Schaerbeek",
+      "prix": 265000,
+      "chambres": 2,
+      "surface": 75,
+      "peb": "C",
+      "photos": [
+        "/assets/biens/salon-cui.webp",
+        "/assets/biens/salona.webp",
+        "/assets/biens/chambres.webp",
+        "/assets/biens/balcon.webp",
+        "/assets/biens/chambre1.webp"
+      ],
+      "lien_immoweb": "https://www.immoweb.be/fr/annonce/appartement/a-vendre/bruxelles/1000/21899936",
+      "publie": true
+    },
+    {
       "titre": "Appartement 2 chambres avec vue dégagée",
       "statut": "a-vendre",
       "type": "Appartement",
@@ -15,7 +34,7 @@
         "/assets/biens/day.webp",
         "/assets/biens/night.webp"
       ],
-      "lien_immoweb": "https://www.immoweb.be/fr/annonce/appartement/a-vendre/bruxelles/1000/22026515",
+      "lien_immoweb": "https://www.immoweb.be/fr/annonce/appartement/a-vendre/bruxelles/1000/21899936",
       "publie": true
     },
     {
