@@ -64,7 +64,7 @@ fond hachuré orange (classe `.todo`).
 - [x] Email : osman.cyrmax@gmail.com
 - [ ] Adresse du siège dans le pied de page : à mettre à jour si le siège déménage
 - [x] Horaires : « Sur rendez-vous »
-- [ ] Numéro d'entreprise (BCE) — pied de page
+- [x] Numéro d'entreprise (BCE) : 0831.583.671
 - [ ] Avis : section désactivée (balise <template> dans index.html), à réactiver avec de vrais avis Google
 - [ ] Formulaire : créer un compte sur formspree.io, remplacer `VOTRE_ID` dans `index.html`
 - [ ] Faire valider la liste des services par l'agence
