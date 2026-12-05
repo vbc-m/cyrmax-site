@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Appartement deux chambres",
+      "statut": "vendu",
+      "type": "Appartement",
+      "commune": "Evere",
+      "prix": 259000,
+      "chambres": 2,
+      "surface": 75,
+      "peb": "E",
+      "photos": [
+        "/assets/biens/img_4591.webp",
+        "/assets/biens/img_4603.webp",
+        "/assets/biens/img_4595.webp",
+        "/assets/biens/img_4597.webp",
+        "/assets/biens/_mg_8102_3_4_léger-3.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "Environnement verdoyant !",
       "statut": "vendu",
       "type": "Appartement",
