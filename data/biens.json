@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Proximité centre !",
+      "statut": "vendu",
+      "type": "Appartement",
+      "commune": "Schaerbeek",
+      "prix": 169000,
+      "chambres": 1,
+      "surface": 50,
+      "peb": "C",
+      "photos": [
+        "/assets/biens/_mg_7222_3_4_détaillé.webp",
+        "/assets/biens/_mg_7171_2_3_lisse-3.webp",
+        "/assets/biens/_mg_7168_69_70_lisse-3.webp",
+        "/assets/biens/_mg_7189_90_91_léger-2.webp",
+        "/assets/biens/e00af5e8-9590-4061-a21a-f4076f5a2415.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "Commerce à deux pas de la Rue Neuve",
       "statut": "a-louer",
       "type": "Commerce",
