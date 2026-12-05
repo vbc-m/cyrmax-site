@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Bon rendement",
+      "statut": "sous-option",
+      "type": "Studio",
+      "commune": "Bruxelles",
+      "prix": 129000,
+      "chambres": 0,
+      "surface": 40,
+      "peb": "B",
+      "photos": [
+        "/assets/biens/_mg_8755_6_7_interieur-3.webp",
+        "/assets/biens/_mg_8740_1_2_lisse-3.webp",
+        "/assets/biens/_mg_8746_7_8_léger-3.webp",
+        "/assets/biens/_mg_8731_2_3_lisse-3.webp",
+        "/assets/biens/img_5875.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "Horeca",
       "statut": "loue",
       "type": "Commerce",
