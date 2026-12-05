@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Environnement verdoyant !",
+      "statut": "vendu",
+      "type": "Appartement",
+      "commune": "Watermael-Boisfort",
+      "prix": 239000,
+      "chambres": 1,
+      "surface": 50,
+      "peb": "E",
+      "photos": [
+        "/assets/biens/_mg_7802_3_4_interieur-3.webp",
+        "/assets/biens/_mg_7844_5_6_revelateur.webp",
+        "/assets/biens/_mg_7829_30_31_détaillé.webp",
+        "/assets/biens/_mg_7814_5_6_interieur-3.webp",
+        "/assets/biens/_mg_7805_6_7_interieur-3.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "À rénover , énorme potentiel !",
       "statut": "vendu",
       "type": "Appartement",
