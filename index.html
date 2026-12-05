@@ -145,8 +145,13 @@
     <!-- Bandeau défilant -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
-        <span>Des racines locales</span><span>Un regard nouveau</span><span>Vente</span><span>Location</span><span>Gestion</span>
-        <span>Des racines locales</span><span>Un regard nouveau</span><span>Vente</span><span>Location</span><span>Gestion</span>
+        <!-- La suite est écrite 4 fois : l'animation fait défiler la moitié du bandeau
+             puis recommence ; les deux moitiés doivent être identiques et plus larges
+             que l'écran pour que la boucle ne se voie pas. -->
+        <span>Un regard nouveau</span><span>Vente</span><span>Location</span><span>Gestion</span>
+        <span>Un regard nouveau</span><span>Vente</span><span>Location</span><span>Gestion</span>
+        <span>Un regard nouveau</span><span>Vente</span><span>Location</span><span>Gestion</span>
+        <span>Un regard nouveau</span><span>Vente</span><span>Location</span><span>Gestion</span>
       </div>
     </div>
 

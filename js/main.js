@@ -120,15 +120,16 @@ document.querySelector("#year").textContent = new Date().getFullYear();
   const track = document.querySelector(".ticker-track");
   if (!track) return;
   const avant = track.children.length;
-  // Le bandeau contient deux fois la même suite (pour boucler sans saut) :
-  // on ajoute les messages dans chaque moitié pour garder les deux identiques.
-  const moitie = avant / 2;
-  [...track.children].forEach((span, i) => {
-    if (i % moitie === 1) span.after(el("span", null, "Belles fêtes de fin d'année")); // après « Un regard nouveau »
-    if (i % moitie === moitie - 1) span.after(el("span", null, `Meilleurs vœux ${annee}`)); // en fin de suite
+  const message = (texte) => el("span", "ticker-fete", texte);
+  // On repère les mots par leur texte : chaque répétition du bandeau reçoit les messages
+  [...track.children].forEach((span) => {
+    const mot = span.textContent.trim();
+    if (mot === "Un regard nouveau") span.after(message("Belles fêtes de fin d'année"));
+    if (mot === "Gestion") span.after(message(`Meilleurs vœux ${annee}`));
   });
   // Plus de texte = bande plus longue : on allonge la durée pour garder la même vitesse
-  track.style.animationDuration = `${30 * track.children.length / avant}s`;
+  const duree = parseFloat(getComputedStyle(track).animationDuration) || 40;
+  track.style.animationDuration = `${duree * track.children.length / avant}s`;
 })();
 
 /* ---------- 6. Nos biens (données : data/biens.json, modifiées via /admin) ---------- */
