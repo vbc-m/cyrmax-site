@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Horeca",
+      "statut": "loue",
+      "type": "Commerce",
+      "commune": "Ixelles",
+      "prix": 1350,
+      "chambres": null,
+      "surface": 110,
+      "peb": "",
+      "photos": [
+        "/assets/biens/_mg_6167_8_9_lisse-3.webp",
+        "/assets/biens/_mg_6170_1_2_interieur-3.webp",
+        "/assets/biens/_mg_6194_5_6_lisse-3.webp",
+        "/assets/biens/_mg_6206_7_8_lisse-3.webp",
+        "/assets/biens/_mg_6179_80_81_lisse-3.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "Appartement deux chambres",
       "statut": "vendu",
       "type": "Appartement",
