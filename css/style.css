@@ -223,7 +223,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .arch-frame {
   background: var(--stone);
   border-radius: 999px 999px var(--radius) var(--radius);
-  padding: 18% 12% 0;
+  padding: 15% 8% 0;
   overflow: hidden;
   position: relative;
 }
@@ -234,13 +234,10 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   opacity: .25;
 }
 .facade { width: 100%; height: auto; position: relative; }
-.facade .ink { stroke: var(--ink); }
-.facade .brick { stroke: var(--brick); }
-.facade .sign { fill: var(--brick); }
-.facade .sign-text { fill: #fff; font: 800 7px var(--font-display); letter-spacing: .04em; }
 
 .stamp {
-  position: absolute; left: -28px; top: 34%;
+  /* posée dans l'espace libre au-dessus de l'immeuble brique, pour ne pas cacher les fenêtres */
+  position: absolute; right: -28px; top: 22%;
   background: var(--ink); color: var(--paper);
   font-size: 11px; font-weight: 600; line-height: 1.6;
   padding: 14px 18px; border-radius: var(--radius);
@@ -629,7 +626,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { max-width: 420px; margin-inline: auto; width: 100%; }
-  .stamp { left: -8px; }
+  .stamp { right: -8px; }
   .services, .reviews { grid-template-columns: 1fr; }
   .service, .service:first-child, .service:last-child {
     padding: 32px 0; border-right: 0; border-bottom: 1px solid var(--line);
