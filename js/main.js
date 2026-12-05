@@ -273,20 +273,83 @@ async function partager(bien, bouton) {
 function vignetteRealisation(bien) {
   const statut = STATUTS[bien.statut];
   const li = el("li", "realisation");
-  const photo = (bien.photos ?? []).find(Boolean);
-  if (photo) {
+  const photos = (bien.photos ?? []).filter(Boolean);
+  // S'il y a des photos, toute la vignette devient un bouton qui ouvre la visionneuse
+  const conteneur = photos.length ? el("button", "realisation-ouvrir") : li;
+  if (photos.length) {
+    conteneur.type = "button";
+    conteneur.setAttribute("aria-label", `Voir les photos : ${bien.type ?? bien.titre}, ${bien.commune ?? ""}`);
+    conteneur.addEventListener("click", () => ouvrirVisionneuse(bien, photos));
+    li.append(conteneur);
     const img = el("img");
-    img.src = photo;
-    img.alt = bien.titre;
+    img.src = photos[0];
+    img.alt = "";
     img.loading = "lazy";
     img.decoding = "async";
-    li.append(img);
+    conteneur.append(img);
   }
-  li.append(el("span", "realisation-statut", statut.label));
-  const legende = el("p", "realisation-legende");
+  conteneur.append(el("span", "realisation-statut", statut.label));
+  // Indice « 5 photos » : montre qu'il y a plus à voir
+  if (photos.length > 1) conteneur.append(el("span", "realisation-nb", `${photos.length} photos`));
+  const legende = el("span", "realisation-legende");
   legende.append(el("strong", null, bien.type ?? bien.titre), el("span", null, bien.commune ?? ""));
-  li.append(legende);
+  conteneur.append(legende);
   return li;
+}
+
+/* Visionneuse des réalisations (<dialog id="visionneuse"> dans index.html).
+   Les photos sont posées côte à côte dans une « piste » qui défile avec
+   scroll-snap : le glissement au doigt est donc celui du navigateur.
+   Les flèches (boutons ou clavier) font défiler la piste d'une photo. */
+const visio = document.querySelector("#visionneuse");
+const visioPiste = document.querySelector("#visio-piste");
+
+function ouvrirVisionneuse(bien, photos) {
+  visioPiste.replaceChildren(...photos.map((src, i) => {
+    const slide = el("div", "visio-slide");
+    const img = el("img");
+    img.src = src;
+    img.alt = `${bien.titre} — photo ${i + 1} sur ${photos.length}`;
+    img.decoding = "async";
+    slide.append(img);
+    return slide;
+  }));
+  document.querySelector("#visio-titre").textContent =
+    [STATUTS[bien.statut]?.label, bien.type ?? bien.titre, bien.commune].filter(Boolean).join(" · ");
+  visio.classList.toggle("is-single", photos.length < 2); // une seule photo : pas de flèches
+  visio.showModal();
+  visioPiste.scrollLeft = 0;
+  majVisio();
+}
+
+// Numéro de la photo affichée, déduit de la position de défilement
+function indexVisio() {
+  return visioPiste.clientWidth ? Math.round(visioPiste.scrollLeft / visioPiste.clientWidth) : 0;
+}
+function majVisio() {
+  const total = visioPiste.children.length;
+  const i = indexVisio();
+  document.querySelector("#visio-compteur").textContent = total > 1 ? `${i + 1} / ${total}` : "";
+  visio.querySelector(".visio-prec").disabled = i <= 0;
+  visio.querySelector(".visio-suiv").disabled = i >= total - 1;
+}
+function allerVisio(sens) {
+  visioPiste.scrollBy({ left: sens * visioPiste.clientWidth, behavior: "smooth" });
+}
+
+if (visio) {
+  visioPiste.addEventListener("scroll", majVisio, { passive: true });
+  visio.querySelector(".visio-prec").addEventListener("click", () => allerVisio(-1));
+  visio.querySelector(".visio-suiv").addEventListener("click", () => allerVisio(1));
+  visio.querySelector(".visio-fermer").addEventListener("click", () => visio.close());
+  visio.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") allerVisio(-1);
+    if (e.key === "ArrowRight") allerVisio(1);
+  });
+  // Toucher le fond sombre (pas la photo ni un bouton) ferme la visionneuse
+  visio.addEventListener("click", (e) => {
+    if (e.target === visio || e.target.classList.contains("visio-slide")) visio.close();
+  });
 }
 
 async function afficherBiens() {

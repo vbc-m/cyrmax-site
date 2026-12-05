@@ -181,6 +181,17 @@
           <ul class="realisations-list" id="realisations-liste"></ul>
         </div>
 
+        <!-- Visionneuse : s'ouvre au toucher d'une réalisation, photos en grand.
+             <dialog> est un élément natif : Échap le ferme et le reste de la page
+             devient inactif tant qu'il est ouvert. Rempli par js/main.js. -->
+        <dialog class="visionneuse" id="visionneuse" aria-label="Photos du bien">
+          <div class="visio-piste" id="visio-piste"></div>
+          <button class="visio-btn visio-fermer" type="button" aria-label="Fermer">×</button>
+          <button class="visio-btn visio-prec" type="button" aria-label="Photo précédente">‹</button>
+          <button class="visio-btn visio-suiv" type="button" aria-label="Photo suivante">›</button>
+          <p class="visio-legende"><span id="visio-titre"></span><span id="visio-compteur"></span></p>
+        </dialog>
+
         <p class="biens-more">
           <a class="btn btn-ghost" href="https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301" target="_blank" rel="noopener">
             Toutes nos annonces sur Immoweb <span aria-hidden="true">↗</span>

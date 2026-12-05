@@ -395,8 +395,21 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   aspect-ratio: 4 / 5;
 }
 .realisation img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35); }
+/* Toute la vignette est un bouton : on retire son style de bouton par défaut */
+.realisation-ouvrir {
+  display: block; width: 100%; height: 100%; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.realisation-ouvrir:focus-visible { outline: 3px solid var(--brick); outline-offset: -3px; }
+.realisation-ouvrir img { transition: transform .5s ease; }
+.realisation-ouvrir:hover img { transform: scale(1.04); }
+.realisation-nb {
+  position: absolute; top: 12px; right: 12px; z-index: 1;
+  padding: 5px 10px; border-radius: 999px; background: rgba(28, 27, 25, .65);
+  font-size: 12px; font-weight: 600;
+}
 .realisation::after {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top, rgba(28, 27, 25, .85), transparent 55%);
 }
 .realisation-statut {
@@ -410,6 +423,46 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 .realisation-legende strong { font-size: 16px; }
 .realisation-legende span { font-size: 13px; opacity: .8; }
+
+/* Visionneuse : <dialog> plein écran, fond sombre, photos qui glissent (scroll-snap) */
+.visionneuse {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: rgba(20, 19, 17, .94); color: #fff;
+}
+.visionneuse::backdrop { background: rgba(20, 19, 17, .6); }
+body:has(.visionneuse[open]) { overflow: hidden; } /* la page derrière ne défile plus */
+.visio-piste {
+  display: flex; width: 100%; height: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.visio-piste::-webkit-scrollbar { display: none; }
+.visio-slide {
+  flex: 0 0 100%; min-width: 0; scroll-snap-align: center;
+  display: flex; align-items: center; justify-content: center; padding: 72px 16px 64px;
+}
+.visio-slide img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 6px; }
+.visio-btn {
+  position: absolute; display: grid; place-items: center;
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: var(--paper); color: var(--ink); font-size: 30px; line-height: 1; cursor: pointer;
+}
+.visio-btn:focus-visible { outline: 3px solid var(--brick); outline-offset: 2px; }
+.visio-btn:disabled { opacity: .3; cursor: default; }
+.visio-fermer { top: 12px; right: 12px; }
+.visio-prec, .visio-suiv { top: 50%; transform: translateY(-50%); }
+.visio-prec { left: 16px; }
+.visio-suiv { right: 16px; }
+.visionneuse.is-single .visio-prec, .visionneuse.is-single .visio-suiv { display: none; }
+.visio-legende {
+  position: absolute; left: 0; right: 0; bottom: 18px; margin: 0;
+  display: flex; justify-content: center; gap: 14px; font-size: 14px;
+}
+.visio-legende span:last-child { opacity: .7; font-variant-numeric: tabular-nums; }
+/* Sur téléphone on glisse au doigt : les flèches gêneraient la photo */
+@media (hover: none) and (max-width: 760px) {
+  .visio-prec, .visio-suiv { display: none; }
+}
 
 .biens-vide {
   grid-column: 1 / -1; margin: 0;
@@ -620,7 +673,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   html { scroll-behavior: auto; }
   .ticker-track { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .btn:hover { transform: none; }
+  .btn:hover, .realisation-ouvrir:hover img { transform: none; }
 }
 
 /* ---------- 11. Responsive (tablette et mobile) ----------
