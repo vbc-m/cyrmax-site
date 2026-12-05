@@ -125,13 +125,29 @@ function el(tag, className, text) {
   return node;
 }
 
+// Location ou vente ? « Sous option » ne le dit pas : un montant sous 10 000 €
+// ne peut être qu'un loyer mensuel, au-delà c'est un prix de vente.
+function estLocation(bien) {
+  if (bien.statut === "a-louer" || bien.statut === "loue") return true;
+  if (bien.statut === "sous-option") return bien.prix > 0 && bien.prix < 10000;
+  return false;
+}
+const estTermine = (bien) => bien.statut === "vendu" || bien.statut === "loue";
+
+// Identifiant lisible pour les liens partagés : « Appartement panoramique » → appartement-panoramique-schaerbeek
+function slugBien(bien) {
+  return `${bien.titre} ${bien.commune ?? ""}`
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // retire les accents
+    .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 function carteBien(bien) {
   const statut = STATUTS[bien.statut] ?? STATUTS["a-vendre"];
-  const termine = statut.classe === "is-done";
-  const location = bien.statut === "a-louer" || bien.statut === "loue";
+  const location = estLocation(bien);
   const photos = (bien.photos ?? []).filter(Boolean).slice(0, 5);
 
-  const card = el("article", `bien reveal ${termine ? "is-done" : ""}`);
+  const card = el("article", "bien reveal");
+  card.id = `bien-${slugBien(bien)}`;
 
   // Photos
   const media = el("div", "bien-media");
@@ -175,16 +191,14 @@ function carteBien(bien) {
   body.append(el("p", "bien-lieu", [bien.type, bien.commune].filter(Boolean).join(" · ")));
   body.append(el("h3", null, bien.titre));
 
-  if (!termine) {
-    const prix = el("p", "bien-prix");
-    if (bien.prix) {
-      prix.textContent = euros.format(bien.prix);
-      if (location) prix.append(" ", el("small", null, "/ mois"));
-    } else {
-      prix.textContent = "Prix sur demande";
-    }
-    body.append(prix);
+  const prix = el("p", "bien-prix");
+  if (bien.prix) {
+    prix.textContent = euros.format(bien.prix);
+    if (location) prix.append(" ", el("small", null, "/ mois"));
+  } else {
+    prix.textContent = "Prix sur demande";
   }
+  body.append(prix);
 
   const infos = el("ul", "bien-infos");
   const ajoute = (valeur, unite) => {
@@ -199,38 +213,173 @@ function carteBien(bien) {
   if (bien.peb) { const li = el("li"); li.append(el("span", null, "PEB"), el("strong", null, bien.peb)); infos.append(li); }
   if (infos.children.length) body.append(infos);
 
-  if (!termine) {
-    const lien = el("a", "link-arrow");
-    lien.href = bien.lien_immoweb || IMMOWEB_AGENCE;
-    lien.target = "_blank";
-    lien.rel = "noopener";
-    lien.append("Voir l'annonce sur Immoweb ", el("span", null, "↗"));
-    lien.lastChild.setAttribute("aria-hidden", "true");
-    body.append(lien);
-  }
+  // Actions : annonce Immoweb + partager
+  const actions = el("div", "bien-actions");
+  const lien = el("a", "link-arrow");
+  lien.href = bien.lien_immoweb || IMMOWEB_AGENCE;
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  lien.append("Voir l'annonce ", el("span", null, "↗"));
+  lien.lastChild.setAttribute("aria-hidden", "true");
+  lien.setAttribute("aria-label", `Voir l'annonce Immoweb : ${bien.titre}`);
+
+  const partage = el("button", "bien-share");
+  partage.type = "button";
+  partage.setAttribute("aria-label", `Partager : ${bien.titre}`);
+  // Icône « partager » (SVG fixe écrit ici, aucun texte de l'admin dedans)
+  partage.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Partager</span>';
+  partage.addEventListener("click", () => partager(bien, partage));
+
+  actions.append(lien, partage);
+  body.append(actions);
 
   card.append(media, body);
   return card;
 }
 
+/* Partage : menu natif du téléphone (WhatsApp, SMS…) grâce à la Web Share API ;
+   sinon (certains navigateurs d'ordinateur), le lien est copié. */
+async function partager(bien, bouton) {
+  const url = `${location.origin}${location.pathname}?bien=${slugBien(bien)}#biens`;
+  const resume = [
+    bien.type && bien.chambres > 0 ? `${bien.type} ${bien.chambres} ch.` : bien.type,
+    bien.commune,
+    bien.prix ? euros.format(bien.prix) + (estLocation(bien) ? " / mois" : "") : null,
+  ].filter(Boolean).join(" · ");
+  const texte = `${bien.titre} — ${resume}`;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: bien.titre, text: texte, url });
+      return;
+    } catch (err) {
+      if (err.name === "AbortError") return; // la personne a fermé le menu : rien à faire
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    const label = bouton.querySelector("span");
+    label.textContent = "Lien copié ✓";
+    setTimeout(() => (label.textContent = "Partager"), 2200);
+  } catch {
+    window.prompt("Copiez ce lien :", url); // dernier recours
+  }
+}
+
+// Vignette compacte pour un bien vendu ou loué
+function vignetteRealisation(bien) {
+  const statut = STATUTS[bien.statut];
+  const li = el("li", "realisation");
+  const photo = (bien.photos ?? []).find(Boolean);
+  if (photo) {
+    const img = el("img");
+    img.src = photo;
+    img.alt = bien.titre;
+    img.loading = "lazy";
+    img.decoding = "async";
+    li.append(img);
+  }
+  li.append(el("span", "realisation-statut", statut.label));
+  const legende = el("p", "realisation-legende");
+  legende.append(el("strong", null, bien.type ?? bien.titre), el("span", null, bien.commune ?? ""));
+  li.append(legende);
+  return li;
+}
+
 async function afficherBiens() {
   const liste = document.querySelector("#biens-liste");
   if (!liste) return;
-  const apercu = new URLSearchParams(location.search).has("apercu");
+  const params = new URLSearchParams(location.search);
+  const apercu = params.has("apercu");
+
+  let biens;
   try {
     const response = await fetch("data/biens.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const { biens = [] } = await response.json();
-    const visibles = biens
-      .filter((b) => b && b.titre && (apercu || b.publie !== false))
-      // biens disponibles d'abord, vendus / loués ensuite (sort garde l'ordre de l'admin à égalité)
-      .sort((a, b) => (STATUTS[a.statut]?.ordre ?? 0) - (STATUTS[b.statut]?.ordre ?? 0));
-    if (!visibles.length) return; // on garde le message de repli vers Immoweb
-    const cartes = visibles.map(carteBien);
-    liste.replaceChildren(...cartes);
-    observeReveal(cartes);
+    ({ biens = [] } = await response.json());
   } catch (err) {
     console.warn("Biens non chargés :", err); // le message de repli reste affiché
+    return;
+  }
+
+  const visibles = biens.filter((b) => b && b.titre && (apercu || b.publie !== false));
+  const actifs = visibles
+    .filter((b) => !estTermine(b))
+    // disponibles d'abord, « sous option » ensuite (sort garde l'ordre de l'admin à égalité)
+    .sort((a, b) => (STATUTS[a.statut]?.ordre ?? 0) - (STATUTS[b.statut]?.ordre ?? 0));
+  const termines = visibles.filter(estTermine);
+
+  // --- Réalisations (vendus / loués) ---
+  if (termines.length) {
+    document.querySelector("#realisations-liste").replaceChildren(...termines.map(vignetteRealisation));
+    document.querySelector("#realisations").hidden = false;
+  }
+  if (!actifs.length) return; // on garde le message de repli vers Immoweb
+
+  // --- Biens disponibles : filtres + « voir plus » ---
+  const cartes = new Map(actifs.map((b) => [b, carteBien(b)])); // chaque carte est créée une seule fois
+  const nbVente = actifs.filter((b) => !estLocation(b)).length;
+  const nbLocation = actifs.length - nbVente;
+  const etat = { filtre: "tous", toutAfficher: false };
+  const limite = () => (window.matchMedia("(max-width: 560px)").matches ? 3 : 6);
+
+  const zoneFiltres = document.querySelector("#biens-filtres");
+  const boutonPlus = document.querySelector("#biens-plus");
+
+  function afficher() {
+    const choisis = actifs.filter((b) =>
+      etat.filtre === "tous" || (etat.filtre === "location") === estLocation(b));
+    const montres = etat.toutAfficher ? choisis : choisis.slice(0, limite());
+    const elements = montres.map((b) => cartes.get(b));
+    liste.replaceChildren(...elements);
+    observeReveal(elements.filter((c) => !c.classList.contains("is-visible")));
+
+    const reste = choisis.length - montres.length;
+    boutonPlus.parentElement.hidden = reste <= 0;
+    boutonPlus.textContent = `Voir ${reste > 1 ? `les ${reste} autres biens` : "l'autre bien"}`;
+  }
+
+  // Les filtres n'ont de sens que s'il y a des biens à vendre ET à louer
+  if (nbVente && nbLocation) {
+    const options = [
+      ["tous", "Tous", actifs.length],
+      ["vente", "À vendre", nbVente],
+      ["location", "À louer", nbLocation],
+    ];
+    options.forEach(([valeur, texte, nombre]) => {
+      const b = el("button", "filtre");
+      b.type = "button";
+      b.dataset.filtre = valeur;
+      b.setAttribute("aria-pressed", String(valeur === etat.filtre)); // annonce l'état « enfoncé »
+      b.append(texte, " ", el("span", "filtre-nb", String(nombre)));
+      b.addEventListener("click", () => {
+        etat.filtre = valeur;
+        etat.toutAfficher = false;
+        zoneFiltres.querySelectorAll(".filtre").forEach((f) =>
+          f.setAttribute("aria-pressed", String(f === b)));
+        afficher();
+      });
+      zoneFiltres.append(b);
+    });
+    zoneFiltres.hidden = false;
+  }
+
+  boutonPlus.addEventListener("click", () => {
+    const premierNouveau = liste.children.length;
+    etat.toutAfficher = true;
+    afficher();
+    liste.children[premierNouveau]?.querySelector(".bien-photos")?.focus({ preventScroll: true });
+  });
+
+  // Lien partagé (?bien=…) : on affiche tout et on met la carte en évidence
+  const cible = params.get("bien");
+  const bienCible = cible && actifs.find((b) => slugBien(b) === cible);
+  if (bienCible) etat.toutAfficher = true;
+  afficher();
+  if (bienCible) {
+    const carte = cartes.get(bienCible);
+    carte.classList.add("is-visible", "is-highlight");
+    requestAnimationFrame(() => carte.scrollIntoView({ block: "center" }));
   }
 }
 afficherBiens();

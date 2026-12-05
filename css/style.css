@@ -286,7 +286,8 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .bien-media { position: relative; aspect-ratio: 4 / 3; background: var(--stone); }
 /* Défilement des photos : scroll-snap aligne chaque photo, au doigt ou avec les flèches */
 .bien-photos {
-  display: flex; height: 100%;
+  position: absolute; inset: 0; /* suit exactement le cadre, quelle que soit la taille des photos */
+  display: flex;
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
   scrollbar-width: none;
 }
@@ -302,7 +303,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
   font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
 }
 .bien-statut.is-option { background: var(--ink); }
-.bien-statut.is-done { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
 .bien-statut.is-preview { left: auto; right: 14px; background: #FFD95A; color: var(--ink); }
 .bien-nav {
   position: absolute; top: 50%; translate: 0 -50%;
@@ -339,10 +339,78 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 .bien-infos li { display: flex; gap: 6px; }
 .bien-infos span { color: var(--ink-soft); font-weight: 500; }
-.bien .link-arrow { margin-top: auto; align-self: flex-start; }
-/* Biens vendus / loués : gardés comme vitrine, en retrait */
-.bien.is-done .bien-photos img { filter: grayscale(.7); opacity: .85; }
-.bien.is-done .bien-prix { color: var(--ink-soft); }
+
+.bien .link-arrow { margin-top: 0; }
+.bien-actions {
+  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.bien-share {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: transparent;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.bien-share:hover { border-color: var(--ink); background: var(--paper); }
+/* Carte ouverte depuis un lien partagé : mise en évidence */
+.bien.is-highlight { box-shadow: 0 0 0 4px var(--brick); animation: bien-pulse 1.2s ease 2; }
+@keyframes bien-pulse { 50% { box-shadow: 0 0 0 10px rgba(200, 68, 31, .25); } }
+
+/* Filtres (Tous / À vendre / À louer) */
+.biens-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: -24px 0 28px; }
+.filtre {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 42px; padding: 0 18px;
+  border: 1.5px solid var(--ink); border-radius: 999px; background: #fff;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.filtre:hover { background: var(--stone); }
+.filtre[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.filtre-nb {
+  min-width: 22px; padding: 1px 7px; border-radius: 999px;
+  background: var(--stone); color: var(--ink); font-size: 12px; text-align: center;
+}
+.filtre[aria-pressed="true"] .filtre-nb { background: var(--brick); color: #fff; }
+
+.biens-plus { margin: 28px 0 0; text-align: center; }
+
+/* Réalisations : vignettes qui défilent horizontalement (scroll-snap) */
+.realisations { margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(32px, 4vw, 44px); border-top: 2px solid var(--ink); }
+.realisations-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
+.realisations-title {
+  font-size: clamp(26px, 3vw, 38px); font-weight: 800; font-stretch: 112%;
+  text-transform: uppercase; letter-spacing: -.01em;
+}
+.realisations-title em { text-transform: none; color: var(--brick); font-size: 1.1em; }
+.realisations-sub { margin: 0; color: var(--ink-soft); font-size: 15px; }
+.realisations-list {
+  list-style: none; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 14px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 16px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin; scrollbar-color: var(--brick) transparent;
+}
+.realisation {
+  position: relative; scroll-snap-align: start;
+  border-radius: var(--radius); overflow: hidden; background: var(--ink); color: #fff;
+  aspect-ratio: 4 / 5;
+}
+.realisation img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.35); }
+.realisation::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(28, 27, 25, .85), transparent 55%);
+}
+.realisation-statut {
+  position: absolute; top: 12px; left: 12px; z-index: 1;
+  padding: 5px 11px; border-radius: 999px; background: var(--paper); color: var(--ink);
+  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.realisation-legende {
+  position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 1; margin: 0;
+  display: flex; flex-direction: column; line-height: 1.25;
+}
+.realisation-legende strong { font-size: 16px; }
+.realisation-legende span { font-size: 13px; opacity: .8; }
 
 .biens-vide {
   grid-column: 1 / -1; margin: 0;
@@ -614,8 +682,18 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 }
 
 @media (max-width: 560px) {
-  .biens { grid-template-columns: 1fr; }
+  .biens { grid-template-columns: 1fr; gap: 16px; }
   .bien-nav { display: none; } /* au doigt, on fait glisser les photos */
+  /* Cartes compactes : plus de biens visibles par écran */
+  .bien-media { aspect-ratio: 16 / 10; }
+  .bien-body { padding: 16px 18px 18px; }
+  .bien-lieu { margin-bottom: 4px; font-size: 11px; }
+  .bien h3 { font-size: 19px; margin-bottom: 8px; }
+  .bien-prix { font-size: 21px; margin-bottom: 10px; }
+  .bien-infos { margin-bottom: 14px; padding-top: 10px; font-size: 13px; }
+  .biens-filtres { margin-top: -28px; }
+  .filtre { padding: 0 14px; }
+  .realisations-list { grid-auto-columns: 62%; }
   .info-list, .field-row, .values { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1 1 auto; }
   .contact-form { box-shadow: 6px 6px 0 var(--ink); }

@@ -197,9 +197,26 @@
           <h2 class="section-title">À vendre.<br><em>À louer.</em></h2>
         </header>
 
-        <div class="biens" id="biens-liste">
+        <!-- Filtres : affichés par le JS seulement s'il y a des biens à vendre ET à louer -->
+        <div class="biens-filtres" id="biens-filtres" role="group" aria-label="Filtrer les biens" hidden></div>
+
+        <div class="biens" id="biens-liste" aria-live="polite">
           <!-- Contenu de repli : remplacé par les fiches quand le JavaScript les a chargées -->
           <p class="biens-vide">Nos biens du moment sont publiés sur Immoweb.</p>
+        </div>
+
+        <!-- « Voir plus » : au départ, 3 biens sur mobile et 6 sur ordinateur -->
+        <p class="biens-plus" hidden>
+          <button class="btn btn-ghost" type="button" id="biens-plus"></button>
+        </p>
+
+        <!-- Biens vendus / loués : bandeau de vignettes qui défile de côté -->
+        <div class="realisations" id="realisations" hidden>
+          <div class="realisations-head">
+            <h3 class="realisations-title">Nos <em>réalisations.</em></h3>
+            <p class="realisations-sub">Vendus et loués récemment par l'agence.</p>
+          </div>
+          <ul class="realisations-list" id="realisations-liste"></ul>
         </div>
 
         <p class="biens-more">

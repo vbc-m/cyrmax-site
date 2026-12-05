@@ -108,10 +108,19 @@ le supprimer sur GitHub et en créer un nouveau.
    chambres, surface, PEB, 1 à 5 photos (la première s'affiche en premier),
    lien de l'annonce Immoweb.
 3. **Enregistrer**. Les photos sont automatiquement réduites (1600 px) et converties en WebP.
-4. Quand un bien est vendu ou loué : passer le statut à « Vendu » / « Loué ». Il reste
-   affiché en fin de liste, sans prix ni lien, comme vitrine.
+4. Quand un bien est vendu ou loué : passer le statut à « Vendu » / « Loué ». Il quitte la
+   grille et rejoint le bandeau « Nos réalisations » (vignette avec la 1re photo, type et commune).
 5. « Afficher sur le site » décoché = bien préparé mais caché. Pour le prévisualiser :
    https://cyrmax.brussels/?apercu=1#biens
+
+### Ce que voit le visiteur
+
+- Filtres **Tous / À vendre / À louer** (affichés seulement s'il y a des biens dans les deux cas).
+  Un bien « Sous option » est classé en location si son montant est inférieur à 10 000 €.
+- Au départ, 3 biens sur mobile et 6 sur ordinateur, puis un bouton « Voir les … autres biens ».
+- Bouton **Partager** sur chaque bien disponible : menu de partage du téléphone (WhatsApp, SMS…),
+  ou lien copié sur ordinateur. Le lien (`?bien=titre-commune#biens`) ouvre le site sur la carte,
+  mise en évidence. Changer le titre ou la commune d'un bien change son lien.
 
 Le bien d'exemple (photos `assets/biens/exemple-*.svg`) est caché : le supprimer depuis
 l'admin une fois le premier vrai bien ajouté. Sans bien publié, la section affiche un
