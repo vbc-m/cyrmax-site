@@ -61,41 +61,93 @@ function resume(bien) {
   ].filter(Boolean).join(" · ");
 }
 
-/* Image d'aperçu : photo recadrée en 1200 × 630 + bandeau en bas.
-   Le texte est dessiné en SVG puis posé sur la photo par sharp. */
+/* Image d'aperçu 1200 × 630 : la photo en plein cadre, une fiche « papier » en bas à gauche
+   (même style que le site : bordure encre, ombre décalée, filet brique) et le logo en haut à droite.
+   Les textes sont dessinés avec les polices du site, rangées dans scripts/fonts (licence OFL). */
+const POLICES = path.join(RACINE, "scripts/fonts");
+const COULEURS = { papier: "#F4EFE7", encre: "#1C1B19", encreDouce: "#4A4741", brique: "#C8441F" };
+
+// Transforme un texte en image PNG transparente (moteur Pango de sharp) ; renvoie aussi sa taille
+async function texte(contenu, { police, fichier, taille, couleur, espacement = 0 }) {
+  const markup = `<span foreground="${couleur}" letter_spacing="${Math.round(espacement * 1024)}">${esc(contenu)}</span>`;
+  const { data, info } = await sharp({
+    text: { text: markup, font: `${police} ${taille}`, fontfile: path.join(POLICES, fichier), rgba: true, dpi: 72 },
+  }).png().toBuffer({ resolveWithObject: true });
+  return { input: data, width: info.width, height: info.height };
+}
+
 async function creerApercu(bien, destination) {
+  const L = 1200, H = 630;
   const photo = (bien.photos ?? []).find(Boolean);
-  const largeur = 1200, hauteur = 630, bandeau = 110;
 
-  let base;
-  if (photo) {
-    base = sharp(path.join(RACINE, decodeURI(photo).replace(/^\//, "")))
-      .rotate() // respecte l'orientation des photos de téléphone
-      .resize(largeur, hauteur, { fit: "cover", position: "attention" }); // cadre sur la zone la plus intéressante
-  } else {
-    base = sharp({ create: { width: largeur, height: hauteur, channels: 3, background: "#E8DFD1" } });
-  }
+  const base = photo
+    ? sharp(path.join(RACINE, decodeURI(photo).replace(/^\//, "")))
+        .rotate() // respecte l'orientation des photos de téléphone
+        .resize(L, H, { fit: "cover", position: "attention" }) // cadre sur la zone la plus intéressante
+    : sharp({ create: { width: L, height: H, channels: 3, background: "#E8DFD1" } });
 
-  const statut = STATUTS[bien.statut] ?? "À vendre";
-  const ligne1 = [bien.type, bien.commune].filter(Boolean).join(" · ");
-  const svg = `
-  <svg width="${largeur}" height="${hauteur}" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="${hauteur - bandeau}" width="${largeur}" height="${bandeau}" fill="#1C1B19"/>
-    <rect x="0" y="${hauteur - bandeau}" width="${largeur}" height="6" fill="#C8441F"/>
-    <rect x="40" y="36" rx="26" ry="26" width="${statut.length * 19 + 56}" height="52" fill="#C8441F"/>
-    <text x="68" y="71" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" font-weight="700"
-          letter-spacing="2" fill="#fff">${esc(statut.toUpperCase())}</text>
-    <text x="40" y="${hauteur - 62}" font-family="DejaVu Sans, Arial, sans-serif" font-size="24"
-          fill="#E8DFD1">${esc(ligne1)}</text>
-    <text x="40" y="${hauteur - 24}" font-family="DejaVu Sans, Arial, sans-serif" font-size="34"
-          font-weight="700" fill="#fff">${esc(prixTexte(bien))}</text>
-    <text x="${largeur - 40}" y="${hauteur - 42}" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif"
-          font-size="26" font-weight="700" fill="#C8441F">cyrmax.brussels</text>
+  // --- Textes de la fiche ---
+  const statut = (STATUTS[bien.statut] ?? "À vendre").toUpperCase();
+  const kicker = await texte([statut, bien.commune?.toUpperCase()].filter(Boolean).join("  ·  "),
+    { police: "Archivo Bold", fichier: "Archivo-Bold.ttf", taille: 19, couleur: COULEURS.brique, espacement: 2.2 });
+  const montant = bien.prix ? euros.format(bien.prix).replace(/ | /g, " ") : "Prix sur demande";
+  const prix = await texte(montant,
+    { police: "Archivo SemiExpanded ExtraBold", fichier: "ArchivoSemiExpanded-ExtraBold.ttf", taille: bien.prix ? 62 : 46, couleur: COULEURS.encre });
+  const parMois = bien.prix && estLocation(bien)
+    ? await texte("/ mois", { police: "Archivo Medium", fichier: "Archivo-Medium.ttf", taille: 26, couleur: COULEURS.encreDouce })
+    : null;
+  const details = [
+    bien.type,
+    bien.chambres > 0 ? `${bien.chambres} ch.` : null,
+    bien.surface ? `${bien.surface} m²` : null,
+    bien.peb ? `PEB ${bien.peb}` : null,
+  ].filter(Boolean).join("  ·  ");
+  const ligne = details
+    ? await texte(details, { police: "Archivo Medium", fichier: "Archivo-Medium.ttf", taille: 24, couleur: COULEURS.encreDouce })
+    : null;
+
+  // --- Dimensions de la fiche, calculées d'après les textes ---
+  const pad = 34, filet = 8, ombre = 12;
+  const largeurPrix = prix.width + (parMois ? 12 + parMois.width : 0);
+  const fw = Math.min(L - 120, Math.max(440, kicker.width, largeurPrix, ligne?.width ?? 0) + pad * 2);
+  const fh = filet + pad - 6 + kicker.height + 14 + prix.height + (ligne ? 12 + ligne.height : 0) + pad - 4;
+  const fx = 48, fy = H - 48 - ombre - fh;
+
+  // --- Logo en haut à droite : pastille papier avec le pictogramme + cyrmax.brussels ---
+  const logo = await sharp(path.join(RACINE, "assets/favicon.svg"), { density: 300 }).resize({ height: 38 }).png().toBuffer({ resolveWithObject: true });
+  const site = await texte("cyrmax.brussels", { police: "Archivo Bold", fichier: "Archivo-Bold.ttf", taille: 22, couleur: COULEURS.encre });
+  const pillH = 60, pillW = 22 + logo.info.width + 12 + site.width + 26;
+  const px = L - 40 - pillW, py = 36;
+
+  const formes = `
+  <svg width="${L}" height="${H}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="voile" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.45" stop-color="${COULEURS.encre}" stop-opacity="0"/>
+        <stop offset="1" stop-color="${COULEURS.encre}" stop-opacity="0.45"/>
+      </linearGradient>
+    </defs>
+    <rect width="${L}" height="${H}" fill="url(#voile)"/>
+    <rect x="${fx + ombre}" y="${fy + ombre}" width="${fw}" height="${fh}" rx="6" fill="${COULEURS.encre}"/>
+    <rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="6" fill="${COULEURS.papier}" stroke="${COULEURS.encre}" stroke-width="3"/>
+    <path d="M${fx + 1.5} ${fy + filet + 1.5} V${fy + 7.5} Q${fx + 1.5} ${fy + 1.5} ${fx + 7.5} ${fy + 1.5} H${fx + fw - 7.5} Q${fx + fw - 1.5} ${fy + 1.5} ${fx + fw - 1.5} ${fy + 7.5} V${fy + filet + 1.5} Z" fill="${COULEURS.brique}"/>
+    <rect x="${px}" y="${py}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="${COULEURS.papier}"/>
   </svg>`;
 
+  // --- Placement des textes dans la fiche ---
+  let y = fy + filet + pad - 6;
+  const calques = [{ input: Buffer.from(formes), top: 0, left: 0 }];
+  calques.push({ input: kicker.input, left: fx + pad, top: y }); y += kicker.height + 14;
+  calques.push({ input: prix.input, left: fx + pad, top: y });
+  if (parMois) calques.push({ input: parMois.input, left: fx + pad + prix.width + 12, top: y + prix.height - parMois.height - 8 });
+  y += prix.height;
+  if (ligne) { y += 12; calques.push({ input: ligne.input, left: fx + pad, top: y }); }
+  calques.push({ input: logo.data, left: px + 22, top: py + Math.round((pillH - logo.info.height) / 2) });
+  calques.push({ input: site.input, left: px + 22 + logo.info.width + 12, top: py + Math.round((pillH - site.height) / 2) });
+
   await base
-    .composite([{ input: Buffer.from(svg), top: 0, left: 0 }])
-    .jpeg({ quality: 78, mozjpeg: true }) // JPEG : le format le mieux accepté par WhatsApp
+    .composite(calques)
+    .jpeg({ quality: 80, mozjpeg: true }) // JPEG : le format le mieux accepté par WhatsApp
     .toFile(destination);
 }
 
