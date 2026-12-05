@@ -135,6 +135,7 @@ function estLocation(bien) {
 const estTermine = (bien) => bien.statut === "vendu" || bien.statut === "loue";
 
 // Identifiant lisible pour les liens partagés : « Appartement panoramique » → appartement-panoramique-schaerbeek
+// (même règle dans scripts/generer-pages-biens.mjs : garder les deux identiques)
 function slugBien(bien) {
   return `${bien.titre} ${bien.commune ?? ""}`
     .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // retire les accents
@@ -240,7 +241,9 @@ function carteBien(bien) {
 /* Partage : menu natif du téléphone (WhatsApp, SMS…) grâce à la Web Share API ;
    sinon (certains navigateurs d'ordinateur), le lien est copié. */
 async function partager(bien, bouton) {
-  const url = `${location.origin}${location.pathname}?bien=${slugBien(bien)}#biens`;
+  // Page de partage créée à la mise en ligne (scripts/generer-pages-biens.mjs) :
+  // elle donne à WhatsApp la photo et le prix, puis renvoie vers la carte du bien.
+  const url = `${location.origin}/biens/${slugBien(bien)}/`;
   const resume = [
     bien.type && bien.chambres > 0 ? `${bien.type} ${bien.chambres} ch.` : bien.type,
     bien.commune,

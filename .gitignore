@@ -2,3 +2,7 @@
 .claude/
 .DS_Store
 Thumbs.db
+node_modules/
+_site/
+# Pages de partage des biens : créées à la mise en ligne, pas à committer
+/biens/

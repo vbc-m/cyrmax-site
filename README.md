@@ -13,6 +13,9 @@ vie-privee.html     mentions légales et politique de confidentialité
 data/biens.json     liste des biens (modifiée via /admin)
 assets/biens/       photos des biens
 admin/              interface d'administration (Sveltia CMS) : index.html + config.yml
+scripts/generer-pages-biens.mjs  pages de partage des biens (créées à la mise en ligne)
+.github/workflows/deploy.yml     mise en ligne automatique (GitHub Actions)
+package.json        outil d'images (sharp) utilisé uniquement par la mise en ligne
 assets/favicon.svg  pictogramme du logo (icône d'onglet)
 assets/logo-cyrmax.webp  logo d'origine (référence)
 ```
@@ -59,6 +62,12 @@ git push -u origin main
    attendre le contrôle DNS (de quelques minutes à 24 h) et cocher « Enforce HTTPS ».
 
 Ensuite, chaque modification = `git add .` → `git commit -m "…"` → `git push`.
+
+**Depuis décembre 2026**, la mise en ligne passe par GitHub Actions (nécessaire pour créer les
+pages de partage des biens) : **Settings → Pages → Source : GitHub Actions**. Chaque push sur `main`
+(y compris depuis /admin) lance `.github/workflows/deploy.yml` ; suivi dans l'onglet **Actions**
+(pastille verte = en ligne, 1 à 2 minutes). En cas d'échec (pastille rouge), le site reste
+sur la version précédente.
 
 ## À compléter avant la mise en ligne
 
@@ -119,8 +128,24 @@ le supprimer sur GitHub et en créer un nouveau.
   Un bien « Sous option » est classé en location si son montant est inférieur à 10 000 €.
 - Au départ, 3 biens sur mobile et 6 sur ordinateur, puis un bouton « Voir les … autres biens ».
 - Bouton **Partager** sur chaque bien disponible : menu de partage du téléphone (WhatsApp, SMS…),
-  ou lien copié sur ordinateur. Le lien (`?bien=titre-commune#biens`) ouvre le site sur la carte,
-  mise en évidence. Changer le titre ou la commune d'un bien change son lien.
+  ou lien copié sur ordinateur. Le lien partagé est `https://cyrmax.brussels/biens/<titre-commune>/`.
+  Changer le titre ou la commune d'un bien change son lien.
+
+### Pages de partage (aperçu WhatsApp avec la photo du bien)
+
+WhatsApp, Facebook ou Messenger ne lancent pas le JavaScript du site : ils lisent seulement le
+HTML de l'adresse partagée. À chaque mise en ligne, GitHub Actions crée donc pour chaque bien
+disponible une petite page `biens/<titre-commune>/` avec :
+- les balises Open Graph (titre, prix, description) ;
+- une image `apercu.jpg` de 1200 × 630 : la 1re photo + un bandeau (statut, type, commune, prix) ;
+- un renvoi immédiat du visiteur vers la carte du bien sur la page d'accueil.
+
+Ces pages ne sont pas dans le dépôt (dossier `biens/` ignoré par git) : elles sont recréées à chaque
+publication, donc toujours à jour, et disparaissent quand un bien est vendu ou supprimé.
+
+Pour les générer en local (test) : `npm install` puis `npm run pages-biens`.
+WhatsApp garde les aperçus en mémoire : un lien déjà partagé peut montrer l'ancienne image
+pendant un moment.
 
 Le bien d'exemple (photos `assets/biens/exemple-*.svg`) est caché : le supprimer depuis
 l'admin une fois le premier vrai bien ajouté. Sans bien publié, la section affiche un

@@ -1,0 +1,57 @@
+# Mise en ligne du site sur GitHub Pages
+# À chaque push sur main (par vous, ou par l'admin /admin quand un bien est enregistré) :
+#   1. copie du site dans _site/
+#   2. création des pages de partage des biens (photo + prix dans l'aperçu WhatsApp)
+#   3. publication sur cyrmax.brussels
+# Suivi : onglet « Actions » du dépôt sur GitHub (pastille verte = en ligne).
+
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # bouton « Run workflow » pour relancer à la main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si deux enregistrements arrivent coup sur coup, seul le plus récent est publié
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Installer sharp (traitement des images)
+        run: npm ci --no-audit --no-fund
+
+      - name: Copier le site
+        run: |
+          mkdir _site
+          rsync -a ./ _site/ \
+            --exclude .git --exclude .github --exclude node_modules --exclude _site \
+            --exclude scripts --exclude design --exclude 'package*.json' --exclude README.md
+
+      - name: Créer les pages de partage des biens
+        run: node scripts/generer-pages-biens.mjs _site
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

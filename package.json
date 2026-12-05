@@ -1,0 +1,12 @@
+{
+  "name": "cyrmax-site",
+  "private": true,
+  "description": "Outils de construction du site (pages de partage des biens). Le site lui-même n'a besoin d'aucune installation.",
+  "type": "module",
+  "scripts": {
+    "pages-biens": "node scripts/generer-pages-biens.mjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5"
+  }
+}
