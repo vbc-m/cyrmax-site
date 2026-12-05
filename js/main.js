@@ -105,6 +105,32 @@ form?.addEventListener("submit", async (e) => {
 /* ---------- 5. Année automatique dans le pied de page ---------- */
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+/* ---------- 5b. Messages de fin d'année dans le bandeau qui défile ----------
+   Ajoutés automatiquement du 15 décembre au 10 janvier, puis retirés : rien à
+   faire chaque année. L'année des vœux suit (décembre 2026 → « vœux 2027 »).
+   Pour voir le rendu à une autre période, ajouter ?fetes à l'adresse. */
+(function messagesFetes() {
+  const auj = new Date();
+  const mois = auj.getMonth() + 1; // getMonth() compte de 0 (janvier) à 11
+  const jour = auj.getDate();
+  const periode = (mois === 12 && jour >= 15) || (mois === 1 && jour <= 10);
+  if (!periode && !new URLSearchParams(location.search).has("fetes")) return;
+
+  const annee = mois === 12 ? auj.getFullYear() + 1 : auj.getFullYear();
+  const track = document.querySelector(".ticker-track");
+  if (!track) return;
+  const avant = track.children.length;
+  // Le bandeau contient deux fois la même suite (pour boucler sans saut) :
+  // on ajoute les messages dans chaque moitié pour garder les deux identiques.
+  const moitie = avant / 2;
+  [...track.children].forEach((span, i) => {
+    if (i % moitie === 1) span.after(el("span", null, "Belles fêtes de fin d'année")); // après « Un regard nouveau »
+    if (i % moitie === moitie - 1) span.after(el("span", null, `Meilleurs vœux ${annee}`)); // en fin de suite
+  });
+  // Plus de texte = bande plus longue : on allonge la durée pour garder la même vitesse
+  track.style.animationDuration = `${30 * track.children.length / avant}s`;
+})();
+
 /* ---------- 6. Nos biens (données : data/biens.json, modifiées via /admin) ---------- */
 const IMMOWEB_AGENCE = "https://www.immoweb.be/fr/agence/cyrmax-properties-sprl/1666301";
 const STATUTS = {
