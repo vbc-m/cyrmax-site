@@ -10,6 +10,8 @@ index.html          page d'accueil (toutes les sections)
 css/style.css       styles — les couleurs et polices sont en haut, dans :root
 js/main.js          menu mobile, animations, formulaire, affichage des biens
 vie-privee.html     mentions légales et politique de confidentialité
+robots.txt          consignes pour les robots de Google (tout visiter sauf /admin)
+sitemap.xml         liste des pages à faire connaître à Google
 data/biens.json     liste des biens (modifiée via /admin)
 assets/biens/       photos des biens
 admin/              interface d'administration (Sveltia CMS) : index.html + config.yml

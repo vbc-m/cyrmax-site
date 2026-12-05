@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Liste des pages à faire connaître à Google. Ajouter une ligne <url> par nouvelle page
+     (ex. la future version néerlandaise). Les pages /biens/… n'y figurent pas : ce sont
+     des pages de partage, volontairement exclues des résultats de recherche. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://cyrmax.brussels/</loc>
+  </url>
+  <url>
+    <loc>https://cyrmax.brussels/vie-privee.html</loc>
+  </url>
+</urlset>

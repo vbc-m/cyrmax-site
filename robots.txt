@@ -1,0 +1,9 @@
+# Consignes pour les robots des moteurs de recherche (Google, Bing…)
+# « * » = tous les robots. Tout le site peut être visité, sauf l'admin des biens.
+# Les pages de partage /biens/… restent visitables : elles portent elles-mêmes
+# une balise « noindex » (Google doit pouvoir la lire pour ne pas les afficher).
+User-agent: *
+Disallow: /admin/
+
+# Liste des pages du site, pour que Google les trouve directement
+Sitemap: https://cyrmax.brussels/sitemap.xml
