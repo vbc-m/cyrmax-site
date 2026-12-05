@@ -5,7 +5,7 @@
       "statut": "a-louer",
       "type": "Commerce",
       "commune": "Bruxelles-Villes",
-      "prix": 2110,
+      "prix": 1950,
       "chambres": null,
       "surface": 65,
       "peb": "En cours",
@@ -21,7 +21,7 @@
     },
     {
       "titre": "Un studio au 23ᵉ étage",
-      "statut": "a-vendre",
+      "statut": "sous-option",
       "type": "Studio",
       "commune": "Schaerbeek",
       "prix": 159000,
