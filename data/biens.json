@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "À rénover , énorme potentiel !",
+      "statut": "vendu",
+      "type": "Appartement",
+      "commune": "Bruxelles",
+      "prix": 219000,
+      "chambres": 2,
+      "surface": 80,
+      "peb": "C",
+      "photos": [
+        "/assets/biens/_mg_7517_8_9_intérieur-2.webp",
+        "/assets/biens/_mg_7532_3_4_lisse-3.webp",
+        "/assets/biens/_mg_7541_2_3_intérieur-2.webp",
+        "/assets/biens/_mg_7547_8_9_intérieur-2.webp",
+        "/assets/biens/_mg_7556_7_8_intérieur-2.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "Proximité centre !",
       "statut": "vendu",
       "type": "Appartement",
