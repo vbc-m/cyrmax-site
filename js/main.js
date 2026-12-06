@@ -255,7 +255,7 @@ function carteBien(bien) {
   partage.type = "button";
   partage.setAttribute("aria-label", `Partager : ${bien.titre}`);
   // Icône « partager » (SVG fixe écrit ici, aucun texte de l'admin dedans)
-  partage.innerHTML = '<span class="bien-share-icone"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span class="bien-share-texte">Partager</span>';
+  partage.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Partager</span>';
   partage.addEventListener("click", () => partager(bien, partage));
 
   actions.append(lien, partage);
@@ -288,13 +288,9 @@ async function partager(bien, bouton) {
   }
   try {
     await navigator.clipboard.writeText(url);
-    const label = bouton.querySelector(".bien-share-texte");
+    const label = bouton.querySelector("span");
     label.textContent = "Lien copié ✓";
-    bouton.classList.add("is-copied");
-    setTimeout(() => {
-      label.textContent = "Partager";
-      bouton.classList.remove("is-copied");
-    }, 2200);
+    setTimeout(() => (label.textContent = "Partager"), 2200);
   } catch {
     window.prompt("Copiez ce lien :", url); // dernier recours
   }

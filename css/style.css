@@ -350,27 +350,14 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .bien-actions {
   margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
-/* Bouton Partager : bordure encre et ombre brique décalée (comme la carte IPI),
-   icône dans une pastille brique. Au toucher, le bouton « s'enfonce » dans son ombre. */
 .bien-share {
-  display: inline-flex; align-items: center; gap: 9px;
-  min-height: 44px; padding: 0 16px 0 5px;
-  border: 2px solid var(--ink); border-radius: 999px; background: #fff;
-  box-shadow: 3px 3px 0 var(--brick);
-  font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer;
-  transition: transform .15s, box-shadow .15s, background .2s, color .2s;
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: transparent;
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer;
+  transition: border-color .2s, background .2s;
 }
-.bien-share-icone {
-  display: grid; place-items: center; width: 32px; height: 32px; flex: none;
-  border-radius: 50%; background: var(--brick); color: #fff;
-  transition: transform .3s;
-}
-.bien-share:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--brick); }
-.bien-share:hover .bien-share-icone { transform: rotate(-12deg) scale(1.08); }
-.bien-share:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--brick); }
-.bien-share:focus-visible { outline: 3px solid var(--brick); outline-offset: 3px; }
-/* Après copie du lien (sur ordinateur) : le bouton passe en noir le temps du message */
-.bien-share.is-copied { background: var(--ink); color: var(--paper); }
+.bien-share:hover { border-color: var(--ink); background: var(--paper); }
 /* Carte ouverte depuis un lien partagé : mise en évidence */
 .bien.is-highlight { box-shadow: 0 0 0 4px var(--brick); animation: bien-pulse 1.2s ease 2; }
 @keyframes bien-pulse { 50% { box-shadow: 0 0 0 10px rgba(200, 68, 31, .25); } }
