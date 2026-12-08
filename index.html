@@ -74,9 +74,11 @@
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <!-- ============ EN-TÊTE ============ -->
-  <header class="site-header" id="haut">
+  <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#haut" aria-label="Cyrmax Properties — retour en haut">
+      <!-- « #top » est une adresse spéciale : le navigateur remonte tout en haut de la page.
+           (Un lien vers l'en-tête lui-même ne marchait pas : collant, il est toujours « visible ».) -->
+      <a class="brand" href="#top" aria-label="Cyrmax Properties — retour en haut">
         <svg class="brand-icon" aria-hidden="true"><use href="#logo-icon"/></svg>
         <span class="brand-text">
           <span class="brand-name">Cyrmax</span>
