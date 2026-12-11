@@ -2,7 +2,7 @@
   "biens": [
     {
       "titre": "Grand appartement à louer !",
-      "statut": "a-louer",
+      "statut": "loue",
       "type": "Appartement",
       "commune": "Ixelles",
       "prix": 820,
