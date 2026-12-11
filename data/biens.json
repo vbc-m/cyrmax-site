@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Grand appartement à louer !",
+      "statut": "a-louer",
+      "type": "Appartement",
+      "commune": "Ixelles",
+      "prix": 820,
+      "chambres": 2,
+      "surface": 90,
+      "peb": "G",
+      "photos": [
+        "/assets/biens/img_6124.webp",
+        "/assets/biens/img_6148.webp",
+        "/assets/biens/img_6146.webp",
+        "/assets/biens/img_6145.webp",
+        "/assets/biens/img_6134.webp"
+      ],
+      "lien_immoweb": "",
+      "publie": true
+    },
+    {
       "titre": "Bon rendement",
       "statut": "sous-option",
       "type": "Studio",
