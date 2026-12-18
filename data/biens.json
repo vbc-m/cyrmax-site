@@ -1,6 +1,25 @@
 {
   "biens": [
     {
+      "titre": "Studio Penthouse vue panoramique !",
+      "statut": "a-vendre",
+      "type": "Studio",
+      "commune": "Jette",
+      "prix": 159000,
+      "chambres": null,
+      "surface": 48,
+      "peb": "C",
+      "photos": [
+        "/assets/biens/img_6693.webp",
+        "/assets/biens/img_6689.webp",
+        "/assets/biens/img_6697.webp",
+        "/assets/biens/img_6687.webp",
+        "/assets/biens/img_6704.webp"
+      ],
+      "lien_immoweb": "https://www.immoweb.be/fr/annonce/studio/a-vendre/jette/1090/22074602?utm_medium=mobile-app&utm_source=immoweb-iOS&utm_campaign=on-site_message-sharing&utm_content=cdp&utm_term=sharing",
+      "publie": true
+    },
+    {
       "titre": "Grand appartement à louer !",
       "statut": "loue",
       "type": "Appartement",
